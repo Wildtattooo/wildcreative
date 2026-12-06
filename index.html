@@ -1,670 +1,206 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <!-- ✏️ ALTERAR: título e descrição que aparecem no separador do navegador e no Google -->
-  <title>WILD · Design gráfico, redes sociais e websites</title>
-  <meta name="description" content="Portfólio da WILD, estúdio de design gráfico em Amarante: gestão de redes sociais, criação de websites e lojas online e impressão." />
-  <meta name="theme-color" content="#F7F3EA" />
-
-  <!-- ✏️ ALTERAR (opcional): emoji usado como ícone do separador -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
-
-  <!-- Google Fonts: Plus Jakarta Sans (títulos) + Inter (corpo) -->
+  <!-- ✏️ ALTERAR: título e descrição (separador e Google) -->
+  <title>WILD · Design gráfico, websites, redes sociais e impressão</title>
+  <meta name="description" content="WILD, estúdio de design gráfico em Amarante: gestão de redes sociais, criação de websites e lojas online e impressão." />
+  <meta name="theme-color" content="#E8DFC9" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23383B2D%22/><text x=%2250%22 y=%2275%22 font-size=%2270%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23E8DFC9%22>W</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            // ✏️ PALETA: aqui mudas as cores de todo o site
-            oliva: '#606B45',      // verde-oliva (cor principal)
-            areia: '#E8DFC9',      // bege (cor suave)
-            musgo: '#383B2D',      // verde-musgo escuro (texto)
-            ink: '#383B2D',        // texto principal (igual ao musgo)
-            canvas: '#F7F3EA',     // fundo da página (tom claro do bege)
-          },
-          boxShadow: {
-            glass: '0 8px 32px rgba(56, 59, 45, 0.10)',
-            glow: '0 0 0 1px rgba(255,255,255,0.9), 0 18px 48px -12px rgba(96, 107, 69, 0.40)',
-          },
-        },
-      },
-    };
-  </script>
-
-  <style type="text/tailwindcss">
-    @layer components {
-      /* Efeito vidro fosco: usado em cartões, navegação e pílulas */
-      .glass {
-        @apply bg-[#FFFDF7]/60 backdrop-blur-xl border border-white/80 shadow-glass;
-      }
-      /* Micro-interação: o cartão sobe e a borda ganha brilho */
-      .lift {
-        @apply transition duration-300 ease-out;
-      }
-      .lift:hover {
-        @apply -translate-y-1 shadow-glow;
-        border-color: rgba(255, 255, 255, 1);
-      }
-      /* Botão com gradiente pastel vibrante */
-      .btn-gradient {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-canvas shadow-lg transition duration-300 ease-out;
-        background-image: linear-gradient(120deg, #6A7549 0%, #606B45 50%, #4B5337 100%);
-        box-shadow: 0 10px 28px -10px rgba(96, 107, 69, 0.65);
-      }
-      .btn-gradient:hover {
-        @apply -translate-y-0.5;
-        filter: brightness(1.05) saturate(1.1);
-        box-shadow: 0 16px 34px -10px rgba(96, 107, 69, 0.8);
-      }
-      /* Botão em vidro (secundário) */
-      .btn-glass {
-        @apply glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-ink transition duration-300 ease-out;
-      }
-      .btn-glass:hover {
-        @apply -translate-y-0.5 shadow-glow;
-      }
-      /* Pílulas de competências */
-      .chip {
-        @apply inline-flex items-center rounded-full border border-white/80 px-3.5 py-1.5 text-sm font-medium transition duration-200;
-      }
-      .chip:hover {
-        @apply -translate-y-0.5 bg-white/80;
-      }
-    }
-
-    /* Esferas de luz: movimento lento e suave */
-    @keyframes flutuar-a { from { transform: translate3d(0, 0, 0) scale(1); }   to { transform: translate3d(90px, 70px, 0) scale(1.12); } }
-    @keyframes flutuar-b { from { transform: translate3d(0, 0, 0) scale(1.05);} to { transform: translate3d(-110px, 50px, 0) scale(0.92); } }
-    @keyframes flutuar-c { from { transform: translate3d(0, 0, 0) scale(0.95);} to { transform: translate3d(70px, -90px, 0) scale(1.1); } }
-    .orb { position: absolute; border-radius: 9999px; will-change: transform; }
-    .orb-a { animation: flutuar-a 26s ease-in-out infinite alternate; }
-    .orb-b { animation: flutuar-b 30s ease-in-out infinite alternate; }
-    .orb-c { animation: flutuar-c 24s ease-in-out infinite alternate; }
-    .orb-d { animation: flutuar-a 34s ease-in-out infinite alternate-reverse; }
-
-    /* Aviso "Copiado!" */
-    @keyframes aparecer { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    .toast-copiado { animation: aparecer 0.25s ease-out both; }
-
-    /* Janelas de Política de Privacidade e Termos e Condições */
-    dialog.modal {
-      width: min(92vw, 44rem); max-height: 86vh; overflow-y: auto; padding: 0; color: #383B2D;
-      background: rgba(255, 253, 247, 0.94);
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 2rem;
-      box-shadow: 0 24px 80px -20px rgba(56, 59, 45, 0.45);
-    }
-    dialog.modal::backdrop { background: rgba(56, 59, 45, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-    body:has(dialog[open]) { overflow: hidden; }
-    .legal h3 { font-family: 'Plus Jakarta Sans', ui-sans-serif, sans-serif; font-weight: 700; font-size: 1.05rem; margin-top: 1.5rem; }
-    .legal p, .legal li { margin-top: 0.5rem; line-height: 1.7; color: #4A4D3C; font-size: 0.95rem; }
-    .legal ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.25rem; }
-    .legal a { text-decoration: underline; }
-
-    /* Foco visível para navegação por teclado */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #606B45;
-      outline-offset: 3px;
-    }
-
-    /* Respeitar quem prefere menos movimento */
-    @media (prefers-reduced-motion: reduce) {
-      .orb, .toast-copiado { animation: none !important; }
-      * { transition: none !important; scroll-behavior: auto !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
 
-<body class="bg-canvas font-sans text-ink antialiased selection:bg-areia selection:text-ink">
-
-  <!-- ============ FUNDO: ESFERAS DE LUZ ============
-       Podes mudar as cores, os tamanhos (w-/h-) e as posições (top/left/right/bottom). -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="orb orb-a -left-32 -top-24 h-[34rem] w-[34rem] bg-oliva opacity-30 blur-3xl"></div>
-    <div class="orb orb-b -right-40 top-1/4 h-[38rem] w-[38rem] bg-areia opacity-100 blur-3xl"></div>
-    <div class="orb orb-c -bottom-40 left-1/4 h-[36rem] w-[36rem] bg-oliva opacity-25 blur-3xl"></div>
-    <div class="orb orb-d left-1/2 top-2/3 h-[26rem] w-[26rem] bg-areia opacity-90 blur-3xl"></div>
+  <header class="bar" id="bar">
+    <a href="#inicio" class="logo">WILD</a><!-- ✏️ nome da agência -->
+    <nav class="nav mono" aria-label="Principal">
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i class="ph-light ph-list"></i></button>
+  </header>
+  <div class="menu" id="menu">
+    <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#contacto">Contacto</a>
   </div>
 
-  <!-- ============ 1. BARRA DE NAVEGAÇÃO ============ -->
-  <header class="fixed inset-x-0 top-4 z-50 px-4">
-    <nav class="glass mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3" aria-label="Navegação principal">
-      <!-- ✏️ ALTERAR: o nome da agência -->
-      <a href="#inicio" class="font-display text-lg font-extrabold tracking-wider">WILD</a>
-
-      <!-- Links (ecrãs médios e grandes) -->
-      <ul class="hidden items-center gap-1 text-sm font-medium md:flex">
-        <li><a href="#sobre" class="rounded-full px-4 py-2 transition hover:bg-white/70">Sobre</a></li>
-        <li><a href="#projetos" class="rounded-full px-4 py-2 transition hover:bg-white/70">Projetos</a></li>
-        <li><a href="#competencias" class="rounded-full px-4 py-2 transition hover:bg-white/70">Competências</a></li>
-        <li><a href="#contacto" class="rounded-full px-4 py-2 transition hover:bg-white/70">Contacto</a></li>
-      </ul>
-
-      <!-- Botão de menu (telemóvel) -->
-      <button id="menu-btn" type="button" class="rounded-full p-2 transition hover:bg-white/70 md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-movel">
-        <i data-lucide="menu" class="h-5 w-5"></i>
-      </button>
-    </nav>
-
-    <!-- Menu em vidro (telemóvel) -->
-    <div id="menu-movel" class="glass mx-auto mt-2 hidden max-w-5xl rounded-3xl p-3 md:hidden">
-      <ul class="flex flex-col text-sm font-medium">
-        <li><a href="#sobre" class="block rounded-2xl px-4 py-3 hover:bg-white/70">Sobre</a></li>
-        <li><a href="#projetos" class="block rounded-2xl px-4 py-3 hover:bg-white/70">Projetos</a></li>
-        <li><a href="#competencias" class="block rounded-2xl px-4 py-3 hover:bg-white/70">Competências</a></li>
-        <li><a href="#contacto" class="block rounded-2xl px-4 py-3 hover:bg-white/70">Contacto</a></li>
-      </ul>
-    </div>
-  </header>
-
   <main>
-
-    <!-- ============ 2. HERO ============ -->
-    <section id="inicio" class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:pt-44">
-      <div>
-        <!-- Etiqueta em pílula translúcida -->
-        <!-- ✏️ ALTERAR: texto da etiqueta (ex.: "De férias até setembro") -->
-        <span class="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-oliva opacity-70"></span>
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-oliva"></span>
-          </span>
-          Disponível para projetos
-        </span>
-
-        <!-- ✏️ ALTERAR: título principal -->
-        <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-          Design gráfico com personalidade para marcas que querem ser vistas.
-        </h1>
-
-        <!-- ✏️ ALTERAR: descrição curta do que fazes -->
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-[#4A4D3C]">
-          A WILD é o meu estúdio de design gráfico, em Amarante. Faço a gestão das tuas redes sociais, crio websites e lojas online e trato da impressão, para que a tua marca tenha a mesma imagem em todo o lado.
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#projetos" class="btn-gradient">
-            Ver projetos
-            <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
-          </a>
-          <a href="#contacto" class="btn-glass">
-            Falar comigo
-            <i data-lucide="message-circle" class="h-4 w-4"></i>
-          </a>
-        </div>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="meta mono wrap">
+        <span>Estúdio de design gráfico</span>
+        <span>Amarante, PT</span>
+        <span class="live"><i></i>Disponível para projetos</span>
       </div>
-
-      <!-- Cartão com fotografia -->
-      <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
-        <div class="glass lift rounded-[2rem] p-3">
-          <!-- ✏️ ALTERAR: a tua fotografia (podes usar "foto.jpg" na mesma pasta do index.html) -->
-          <img
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
-            alt="Fotografia de apresentação da WILD"
-            class="aspect-[4/5] w-full rounded-[1.5rem] bg-gradient-to-br from-areia to-oliva/40 object-cover"
-            loading="eager"
-          />
+      <h1 class="wordmark" aria-label="WILD"><span class="ch">W</span><span class="ch">I</span><span class="ch">L</span><span class="ch">D</span></h1>
+      <div class="wrap grid hero-b">
+        <p class="lead">Design gráfico, redes sociais, websites, lojas online e impressão. Uma só equipa para a imagem da tua marca, no ecrã e no papel.</p>
+        <div class="cta">
+          <a href="#projetos" class="btn btn-fill">Ver projetos <i class="ph-light ph-arrow-down-right"></i></a>
+          <a href="#contacto" class="btn">Falar comigo <i class="ph-light ph-arrow-up-right"></i></a>
         </div>
-        <!-- Pequeno destaque flutuante -->
-        <div class="glass absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-left-6">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-musgo/10"><i data-lucide="sparkles" class="h-5 w-5"></i></span>
-          <div>
-            <!-- ✏️ ALTERAR: número e legenda -->
-            <p class="font-display text-lg font-bold leading-none">5 anos</p>
-            <p class="mt-1 text-xs text-[#4A4D3C]">de experiência em design gráfico</p>
-          </div>
-        </div>
+        <!-- ✏️ ALTERAR: imagem do hero -->
+        <figure class="hero-img rv"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=1000&q=80" alt="Mesa de trabalho com esboços coloridos de design" /></figure>
       </div>
     </section>
 
-    <!-- ============ 3. SOBRE MIM ============ -->
-    <section id="sobre" class="mx-auto max-w-6xl scroll-mt-28 px-5 py-16">
-      <div class="glass grid gap-8 rounded-[2rem] p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+    <!-- MARQUEE -->
+    <div class="marq" aria-hidden="true">
+      <div class="track"><div class="set">
+        <span>Design gráfico</span><i class="ph-light ph-asterisk"></i><span>Websites</span><i class="ph-light ph-asterisk"></i><span>Lojas online</span><i class="ph-light ph-asterisk"></i><span>Redes sociais</span><i class="ph-light ph-asterisk"></i><span>Impressão</span><i class="ph-light ph-asterisk"></i>
+      </div></div>
+    </div>
 
-        <!-- Apresentação pessoal -->
-        <div>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Sobre mim</h2>
-          <!-- ✏️ ALTERAR: a tua apresentação pessoal (podes acrescentar ou retirar parágrafos) -->
-          <p class="mt-5 max-w-prose leading-relaxed text-[#4A4D3C]">
-            Olá! Sou designer gráfico e a WILD é o meu estúdio, em Amarante. Há 5 anos que ajudo marcas a comunicar com clareza e personalidade, do logótipo ao website.
-          </p>
-          <p class="mt-4 max-w-prose leading-relaxed text-[#4A4D3C]">
-            Trabalho em três áreas: gestão de redes sociais, criação de websites e lojas online e impressão. Assim, a tua marca mantém a mesma imagem no ecrã e no papel.
-          </p>
-          <p class="mt-4 max-w-prose leading-relaxed text-[#4A4D3C]">
-            Cada projeto começa por perceber a tua marca e o teu público, antes de abrir qualquer programa.
-          </p>
-        </div>
-
-        <!-- Blocos de destaque -->
-        <div class="grid content-start gap-4">
-          <!-- ✏️ ALTERAR: título e texto de cada bloco -->
-          <div class="lift rounded-2xl border border-white/80 bg-white/50 p-5">
-            <div class="flex items-center gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-oliva/25"><i data-lucide="briefcase" class="h-5 w-5"></i></span>
-              <div>
-                <p class="font-display font-bold">Experiência</p>
-                <p class="text-sm text-[#4A4D3C]">5 anos de design gráfico</p>
-              </div>
-            </div>
-          </div>
-          <div class="lift rounded-2xl border border-white/80 bg-white/50 p-5">
-            <div class="flex items-center gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-areia"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
-              <div>
-                <p class="font-display font-bold">Localização</p>
-                <p class="text-sm text-[#4A4D3C]">Amarante, Portugal</p>
-              </div>
-            </div>
-          </div>
-          <div class="lift rounded-2xl border border-white/80 bg-white/50 p-5">
-            <div class="flex items-center gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-musgo/10"><i data-lucide="target" class="h-5 w-5"></i></span>
-              <div>
-                <p class="font-display font-bold">Foco</p>
-                <p class="text-sm text-[#4A4D3C]">Design gráfico</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- SOBRE -->
+    <section id="sobre" class="sec wrap grid">
+      <h2 class="label mono" data-r>(Sobre)</h2>
+      <div class="about">
+        <!-- ✏️ ALTERAR: apresentação pessoal -->
+        <p class="big" data-r>Sou designer gráfico e a WILD é o meu estúdio, em Amarante. Há 5 anos que ajudo marcas a comunicar com clareza e personalidade, do logótipo ao website.</p>
+        <p class="small" data-r>Trabalho em três áreas: gestão de redes sociais, criação de websites e lojas online e impressão. Assim, a tua marca mantém a mesma imagem no ecrã e no papel. Cada projeto começa por perceber a tua marca e o teu público, antes de abrir qualquer programa.</p>
+        <dl class="facts">
+          <div data-r><dt class="mono">Experiência</dt><dd>5 anos</dd></div>
+          <div data-r><dt class="mono">Localização</dt><dd>Amarante, PT</dd></div>
+          <div data-r><dt class="mono">Foco</dt><dd>Design gráfico</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ============ 4. PROJETOS ============ -->
-    <section id="projetos" class="mx-auto max-w-6xl scroll-mt-28 px-5 py-16">
-      <div class="max-w-2xl">
-        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Projetos</h2>
-        <p class="mt-4 leading-relaxed text-[#4A4D3C]">Uma seleção de trabalhos recentes, do primeiro esboço ao produto final.</p>
-      </div>
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="sec wrap">
+      <h2 class="label mono" data-r>(Serviços)</h2>
+      <ul class="svcs">
+        <li class="svc" data-r><span class="mono idx">01</span><h3>Design gráfico</h3><p>Branding, identidade visual e todo o material que dá cara à tua marca.</p><i class="ph-light ph-arrow-up-right"></i></li>
+        <li class="svc" data-r><span class="mono idx">02</span><h3>Redes sociais</h3><p>Gestão de redes sociais: planeamento, conteúdos e publicação coerentes com a marca.</p><i class="ph-light ph-arrow-up-right"></i></li>
+        <li class="svc" data-r><span class="mono idx">03</span><h3>Websites e lojas online</h3><p>Websites e lojas online rápidos, acessíveis e pensados para telemóvel.</p><i class="ph-light ph-arrow-up-right"></i></li>
+        <li class="svc" data-r><span class="mono idx">04</span><h3>Impressão</h3><p>Do ficheiro ao papel: material impresso com a mesma imagem do resto da marca.</p><i class="ph-light ph-arrow-up-right"></i></li>
+      </ul>
+    </section>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-
-        <!-- ✏️ PROJETO 1
-             Imagem: troca o endereço em src="..." (Unsplash ou ficheiro local, ex.: "imagens/projeto1.jpg")
-             Título, descrição e etiquetas: edita os textos abaixo
-             Link: troca o href="#" pelo endereço do projeto (ex.: "https://github.com/o-teu-utilizador/projeto") -->
-        <article class="glass lift flex flex-col overflow-hidden rounded-[1.75rem] p-3">
-          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80"
-               alt="Ecrãs da aplicação Aurora num telemóvel"
-               class="aspect-[16/10] w-full rounded-[1.25rem] bg-gradient-to-br from-areia to-oliva/40 object-cover" loading="lazy" />
-          <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <h3 class="font-display text-xl font-bold">Aurora · aplicação de bem-estar</h3>
-            <p class="mt-2 leading-relaxed text-[#4A4D3C]">Aplicação móvel para acompanhar hábitos e rotinas diárias, desenhada para ser calma e fácil de usar.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-full bg-oliva/20 px-3 py-1 text-xs font-semibold text-[#3F4A28]">UI/UX</span>
-              <span class="rounded-full bg-areia px-3 py-1 text-xs font-semibold text-musgo">Mobile</span>
-              <span class="rounded-full bg-musgo/10 px-3 py-1 text-xs font-semibold text-musgo">Figma</span>
-            </div>
-            <a href="#" class="btn-glass mt-6 self-start !px-5 !py-2.5 text-sm">Ver projeto <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
-          </div>
+    <!-- PROJETOS -->
+    <!-- ✏️ ALTERAR: em cada projeto troca a imagem (src), o título, o texto, as etiquetas e o link (href="#") -->
+    <section id="projetos" class="sec wrap">
+      <h2 class="label mono" data-r>(Projetos)</h2>
+      <div class="grid works">
+        <article class="work w1" data-r>
+          <a href="#" class="rv"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80" alt="Ecrãs da aplicação Aurora" loading="lazy" /></a>
+          <div class="w-t"><span class="mono">01</span><h3>Aurora</h3></div>
+          <p>Aplicação móvel de bem-estar, desenhada para ser calma e fácil de usar.</p>
+          <p class="tags mono">UI/UX · Mobile · Figma</p>
+          <a href="#" class="ulink">Ver projeto <i class="ph-light ph-arrow-up-right"></i></a>
         </article>
-
-        <!-- ✏️ PROJETO 2 -->
-        <article class="glass lift flex flex-col overflow-hidden rounded-[1.75rem] p-3">
-          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=900&q=80"
-               alt="Mesa de trabalho com esboços coloridos de design"
-               class="aspect-[16/10] w-full rounded-[1.25rem] bg-gradient-to-br from-areia to-oliva/30 object-cover" loading="lazy" />
-          <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <h3 class="font-display text-xl font-bold">Maré · loja online de cerâmica</h3>
-            <p class="mt-2 leading-relaxed text-[#4A4D3C]">Redesign completo de uma loja artesanal, do catálogo ao pagamento, com foco na simplicidade da compra.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-full bg-areia px-3 py-1 text-xs font-semibold text-musgo">E-commerce</span>
-              <span class="rounded-full bg-oliva/20 px-3 py-1 text-xs font-semibold text-[#3F4A28]">Design</span>
-              <span class="rounded-full bg-musgo/10 px-3 py-1 text-xs font-semibold text-musgo">Frontend</span>
-            </div>
-            <a href="#" class="btn-glass mt-6 self-start !px-5 !py-2.5 text-sm">Ver projeto <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
-          </div>
+        <article class="work w2" data-r>
+          <a href="#" class="rv"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Portátil com código aberto" loading="lazy" /></a>
+          <div class="w-t"><span class="mono">02</span><h3>Maré</h3></div>
+          <p>Redesign de uma loja online de cerâmica, do catálogo ao pagamento.</p>
+          <p class="tags mono">E-commerce · Design · Frontend</p>
+          <a href="#" class="ulink">Ver projeto <i class="ph-light ph-arrow-up-right"></i></a>
         </article>
-
-        <!-- ✏️ PROJETO 3 -->
-        <article class="glass lift flex flex-col overflow-hidden rounded-[1.75rem] p-3">
-          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
-               alt="Portátil com gráficos de um painel de dados"
-               class="aspect-[16/10] w-full rounded-[1.25rem] bg-gradient-to-br from-oliva/30 to-areia object-cover" loading="lazy" />
-          <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <h3 class="font-display text-xl font-bold">Panorama · painel de métricas</h3>
-            <p class="mt-2 leading-relaxed text-[#4A4D3C]">Painel para equipas lerem dados sem esforço, com gráficos claros e filtros pensados para o dia a dia.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-full bg-musgo/10 px-3 py-1 text-xs font-semibold text-musgo">Dashboard</span>
-              <span class="rounded-full bg-oliva/20 px-3 py-1 text-xs font-semibold text-[#3F4A28]">React</span>
-              <span class="rounded-full bg-areia px-3 py-1 text-xs font-semibold text-musgo">Visualização de dados</span>
-            </div>
-            <a href="#" class="btn-glass mt-6 self-start !px-5 !py-2.5 text-sm">Ver projeto <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
-          </div>
+        <article class="work w3" data-r>
+          <a href="#" class="rv"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="Portátil com gráficos de dados" loading="lazy" /></a>
+          <div class="w-t"><span class="mono">03</span><h3>Panorama</h3></div>
+          <p>Painel de métricas para equipas lerem dados sem esforço.</p>
+          <p class="tags mono">Dashboard · Dados · JavaScript</p>
+          <a href="#" class="ulink">Ver projeto <i class="ph-light ph-arrow-up-right"></i></a>
         </article>
-
-        <!-- ✏️ PROJETO 4 -->
-        <article class="glass lift flex flex-col overflow-hidden rounded-[1.75rem] p-3">
-          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
-               alt="Portátil com código aberto num editor"
-               class="aspect-[16/10] w-full rounded-[1.25rem] bg-gradient-to-br from-areia to-oliva/40 object-cover" loading="lazy" />
-          <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <h3 class="font-display text-xl font-bold">Casa Lume · website de restaurante</h3>
-            <p class="mt-2 leading-relaxed text-[#4A4D3C]">Website institucional com ementa, galeria e reservas online, rápido e otimizado para telemóvel.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-full bg-oliva/20 px-3 py-1 text-xs font-semibold text-[#3F4A28]">Website</span>
-              <span class="rounded-full bg-areia px-3 py-1 text-xs font-semibold text-musgo">Identidade visual</span>
-              <span class="rounded-full bg-musgo/10 px-3 py-1 text-xs font-semibold text-musgo">Tailwind CSS</span>
-            </div>
-            <a href="#" class="btn-glass mt-6 self-start !px-5 !py-2.5 text-sm">Ver projeto <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
-          </div>
+        <article class="work w4" data-r>
+          <a href="#" class="rv"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?auto=format&fit=crop&w=1200&q=80" alt="Esboços de identidade visual" loading="lazy" /></a>
+          <div class="w-t"><span class="mono">04</span><h3>Casa Lume</h3></div>
+          <p>Website de restaurante com ementa, galeria e reservas online.</p>
+          <p class="tags mono">Website · Identidade visual</p>
+          <a href="#" class="ulink">Ver projeto <i class="ph-light ph-arrow-up-right"></i></a>
         </article>
-
       </div>
     </section>
 
-    <!-- ============ 5. COMPETÊNCIAS / FERRAMENTAS ============
-         ✏️ ALTERAR: troca os textos dentro de cada <span class="chip ...">.
-         Para acrescentar uma competência, copia uma linha <span> e cola-a dentro do mesmo grupo. -->
-    <section id="competencias" class="mx-auto max-w-6xl scroll-mt-28 px-5 py-16">
-      <div class="max-w-2xl">
-        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Competências e ferramentas</h2>
-        <p class="mt-4 leading-relaxed text-[#4A4D3C]">O que sei fazer e com o que gosto de trabalhar.</p>
-      </div>
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-
-        <div class="glass lift rounded-[1.75rem] p-6 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-oliva/25"><i data-lucide="pen-tool" class="h-5 w-5"></i></span>
-            <h3 class="font-display text-xl font-bold">Design</h3>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2.5">
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Branding</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Identidade visual</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Design gráfico</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Photoshop</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">CorelDRAW</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Illustrator</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Lightroom</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Procreate</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Canva</span>
-          </div>
-        </div>
-
-        <div class="glass lift rounded-[1.75rem] p-6 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-musgo/10"><i data-lucide="code-2" class="h-5 w-5"></i></span>
-            <h3 class="font-display text-xl font-bold">Desenvolvimento</h3>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2.5">
-            <span class="chip bg-musgo/10 text-musgo">Websites</span>
-            <span class="chip bg-musgo/10 text-musgo">Loja online</span>
-            <span class="chip bg-musgo/10 text-musgo">JavaScript</span>
-            <span class="chip bg-musgo/10 text-musgo">Acessibilidade web</span>
-          </div>
-        </div>
-
-        <div class="glass lift rounded-[1.75rem] p-6 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-areia"><i data-lucide="wrench" class="h-5 w-5"></i></span>
-            <h3 class="font-display text-xl font-bold">Ferramentas</h3>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2.5">
-            <span class="chip bg-areia/80 text-musgo">Photoshop</span>
-            <span class="chip bg-areia/80 text-musgo">Illustrator</span>
-            <span class="chip bg-areia/80 text-musgo">Lightroom</span>
-            <span class="chip bg-areia/80 text-musgo">Procreate</span>
-            <span class="chip bg-areia/80 text-musgo">Canva</span>
-            <span class="chip bg-areia/80 text-musgo">CapCut</span>
-            <span class="chip bg-areia/80 text-musgo">Figma</span>
-            <span class="chip bg-areia/80 text-musgo">Notion</span>
-            <span class="chip bg-areia/80 text-musgo">GitHub</span>
-            <span class="chip bg-areia/80 text-musgo">VS Code</span>
-          </div>
-        </div>
-
-        <div class="glass lift rounded-[1.75rem] p-6 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-oliva/25"><i data-lucide="users" class="h-5 w-5"></i></span>
-            <h3 class="font-display text-xl font-bold">Forma de trabalhar</h3>
-          </div>
-          <div class="mt-5 flex flex-wrap gap-2.5">
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Comunicação clara</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Trabalho em equipa</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Gestão de prazos</span>
-            <span class="chip bg-oliva/20 text-[#3F4A28]">Resolução de problemas</span>
-          </div>
-        </div>
-
+    <!-- COMPETÊNCIAS -->
+    <!-- ✏️ ALTERAR: edita os <li>; para acrescentar, copia uma linha -->
+    <section id="competencias" class="dark">
+      <div class="sec wrap">
+        <h2 class="label mono" data-r>(Competências e ferramentas)</h2>
+        <div class="skill" data-r><h3 class="mono">Design</h3><ul><li>Branding</li><li>Identidade visual</li><li>Design gráfico</li><li>Photoshop</li><li>CorelDRAW</li><li>Illustrator</li><li>Lightroom</li><li>Procreate</li><li>Canva</li></ul></div>
+        <div class="skill" data-r><h3 class="mono">Desenvolvimento</h3><ul><li>Websites</li><li>Loja online</li><li>JavaScript</li><li>Acessibilidade web</li></ul></div>
+        <div class="skill" data-r><h3 class="mono">Ferramentas</h3><ul><li>Photoshop</li><li>Illustrator</li><li>Lightroom</li><li>Procreate</li><li>Canva</li><li>CapCut</li><li>Figma</li><li>Notion</li><li>GitHub</li><li>VS Code</li></ul></div>
+        <div class="skill" data-r><h3 class="mono">Forma de trabalhar</h3><ul><li>Comunicação clara</li><li>Trabalho em equipa</li><li>Gestão de prazos</li><li>Resolução de problemas</li></ul></div>
       </div>
     </section>
 
-    <!-- ============ 6. CONTACTO ============ -->
-    <section id="contacto" class="mx-auto max-w-4xl scroll-mt-28 px-5 pb-20 pt-16">
-      <div class="glass rounded-[2rem] p-6 text-center shadow-glow sm:p-14">
-        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Vamos trabalhar juntos?</h2>
-        <!-- ✏️ ALTERAR: texto do convite -->
-        <p class="mx-auto mt-4 max-w-lg leading-relaxed text-[#4A4D3C]">
-          Tens um projeto em mente ou só queres conversar? Escreve-me por email ou WhatsApp e falamos sobre a tua marca.
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <!-- ✏️ ALTERAR: o teu email (no atributo data-email E no texto do botão) -->
-          <div class="relative">
-            <button id="copiar-email" type="button" data-email="kellycarolina4615@gmail.com" class="btn-gradient max-w-full text-sm sm:text-base">
-              <i data-lucide="copy" class="h-4 w-4" id="icone-copiar"></i>
-              <span id="texto-copiar" class="break-all">kellycarolina4615@gmail.com</span>
-            </button>
-            <!-- Aviso visual "Copiado!" (aparece durante 2 segundos) -->
-            <span id="aviso-copiado" role="status" aria-live="polite"
-                  class="glass pointer-events-none absolute -top-12 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold">
-              <i data-lucide="check-circle-2" class="h-4 w-4 text-oliva"></i> Copiado!
-            </span>
-          </div>
-
-          <!-- ✏️ ALTERAR: o mesmo email aqui, para abrir a aplicação de email -->
-          <a href="mailto:kellycarolina4615@gmail.com" class="btn-glass">
-            <i data-lucide="mail" class="h-4 w-4"></i>
-            Enviar email
-          </a>
-
-          <!-- ✏️ ALTERAR: troca 351XXXXXXXXX pelo teu número de telemóvel com indicativo, sem + nem espaços (ex.: 351912345678).
-               O texto depois de "text=" é a mensagem que aparece já escrita no WhatsApp. -->
-          <a href="https://wa.me/351XXXXXXXXX?text=Ol%C3%A1%20WILD%2C%20gostava%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn-glass">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            Enviar mensagem no WhatsApp
-          </a>
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+      <div class="sec wrap">
+        <h2 class="label mono" data-r>(Contacto)</h2>
+        <p class="huge" data-r>Vamos trabalhar juntos?</p>
+        <p class="small" data-r>Tens um projeto em mente ou só queres conversar? Escreve-me por email ou WhatsApp e falamos sobre a tua marca.</p>
+        <!-- ✏️ ALTERAR: o email (data-email e texto do botão) -->
+        <button class="mail" id="copiar" data-email="kellycarolina4615@gmail.com" data-r>
+          <span id="copiar-txt">kellycarolina4615@gmail.com</span><i class="ph-light ph-copy" id="copiar-ico"></i>
+        </button>
+        <span class="mono toast" id="toast" role="status" aria-live="polite"></span>
+        <div class="cta" data-r>
+          <a class="btn btn-light" href="mailto:kellycarolina4615@gmail.com"><i class="ph-light ph-envelope-simple"></i> Enviar email</a>
+          <!-- ✏️ ALTERAR: troca 351XXXXXXXXX pelo teu telemóvel com indicativo, sem + nem espaços (ex.: 351912345678) -->
+          <a class="btn btn-light" href="https://wa.me/351XXXXXXXXX?text=Ol%C3%A1%20WILD%2C%20gostava%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"><i class="ph-light ph-whatsapp-logo"></i> Enviar mensagem no WhatsApp</a>
+          <!-- ✏️ ALTERAR: links do Instagram e do Facebook -->
+          <a class="btn btn-light" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ph-light ph-instagram-logo"></i> Instagram</a>
+          <a class="btn btn-light" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph-light ph-facebook-logo"></i> Facebook</a>
         </div>
-
-        <!-- ✏️ ALTERAR: links das tuas redes sociais (troca o href="#"). Apaga o <li> de uma rede que não uses. -->
-        <ul class="mt-10 flex items-center justify-center gap-3">
-          <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="glass lift flex h-12 w-12 items-center justify-center rounded-full"><i data-lucide="instagram" class="h-5 w-5"></i></a></li>
-          <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="glass lift flex h-12 w-12 items-center justify-center rounded-full"><i data-lucide="facebook" class="h-5 w-5"></i></a></li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <!-- ============ RODAPÉ ============ -->
-  <footer class="px-5 pb-8">
-    <div class="glass mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 rounded-3xl px-6 py-5 text-sm text-[#4A4D3C] md:flex-row">
-      <!-- ✏️ ALTERAR: o nome (o ano atualiza-se sozinho) -->
-      <p>© <span id="ano">2026</span> WILD. Todos os direitos reservados.</p>
-      <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-ink">
-        <li><button type="button" data-abrir="modal-privacidade" class="transition hover:opacity-70">Política de Privacidade</button></li>
-        <li><button type="button" data-abrir="modal-termos" class="transition hover:opacity-70">Termos e Condições</button></li>
-        <li><a href="#inicio" class="inline-flex items-center gap-1.5 transition hover:opacity-70">Voltar ao topo <i data-lucide="arrow-up" class="h-4 w-4"></i></a></li>
-      </ul>
-    </div>
+  <footer class="foot wrap mono">
+    <span>© <span id="ano">2026</span> WILD. Todos os direitos reservados.</span>
+    <span class="flinks">
+      <button type="button" data-abrir="m-priv">Política de Privacidade</button>
+      <button type="button" data-abrir="m-termos">Termos e Condições</button>
+      <a href="#inicio">Topo <i class="ph-light ph-arrow-up"></i></a>
+    </span>
   </footer>
 
-  <!-- ============ POLÍTICA DE PRIVACIDADE E TERMOS E CONDIÇÕES ============
-       ✏️ ALTERAR: preenche os dados entre [parênteses retos] (nome do titular, NIF e morada).
-       São textos-modelo: revê-os e, se possível, valida-os com um jurista antes de publicares. -->
-
-  <dialog id="modal-privacidade" class="modal" aria-labelledby="titulo-privacidade">
-    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/80 bg-[#FFFDF7]/90 px-6 py-4 backdrop-blur-xl sm:px-8">
-      <h2 id="titulo-privacidade" class="font-display text-xl font-extrabold">Política de Privacidade</h2>
-      <button type="button" data-fechar aria-label="Fechar" class="rounded-full p-2 transition hover:bg-black/5"><i data-lucide="x" class="h-5 w-5"></i></button>
-    </div>
-    <div class="legal px-6 pb-8 pt-2 sm:px-8">
+  <!-- ✏️ ALTERAR: preenche [NOME COMPLETO] e [NIF]. Textos-modelo: valida-os com um jurista antes de publicar. -->
+  <dialog id="m-priv" class="modal" aria-labelledby="t-priv" data-lenis-prevent>
+    <div class="m-head"><h2 id="t-priv">Política de Privacidade</h2><button type="button" data-fechar aria-label="Fechar"><i class="ph-light ph-x"></i></button></div>
+    <div class="legal">
       <p>Última atualização: dezembro de 2026.</p>
-
-      <h3>1. Quem é o responsável pelo tratamento dos dados</h3>
-      <p>O responsável pelo tratamento dos dados pessoais recolhidos neste website é a WILD, estúdio de design gráfico sediado em Amarante, Portugal (titular: [NOME COMPLETO], NIF [NIF]). Contacto: <a href="mailto:kellycarolina4615@gmail.com">kellycarolina4615@gmail.com</a>.</p>
-
-      <h3>2. Que dados recolhemos</h3>
-      <p>Este website não tem formulários, contas de utilizador nem área de cliente. Só tratamos os dados que nos enviares de livre vontade quando entras em contacto por email ou WhatsApp: nome, endereço de email, número de telefone e o conteúdo da tua mensagem.</p>
-
-      <h3>3. Para que usamos os dados</h3>
-      <ul>
-        <li>Responder aos teus pedidos de contacto e de orçamento.</li>
-        <li>Preparar e executar os serviços que contratares (gestão de redes sociais, websites e lojas online, design gráfico e impressão).</li>
-        <li>Cumprir obrigações legais, como a emissão de faturas.</li>
-      </ul>
-
-      <h3>4. Fundamento legal</h3>
-      <p>Tratamos os dados com base no teu consentimento, nas diligências pré-contratuais a pedido do titular dos dados, na execução de contrato e no cumprimento de obrigações legais, nos termos do artigo 6.º do Regulamento Geral sobre a Proteção de Dados (RGPD).</p>
-
-      <h3>5. Cookies e serviços de terceiros</h3>
-      <p>Este website não utiliza cookies de rastreio nem de publicidade. Para funcionar, carrega recursos de terceiros (Google Fonts, Tailwind CSS, Lucide e imagens do Unsplash) e está alojado no GitHub Pages. Os servidores dessas entidades podem registar o teu endereço IP e dados técnicos do navegador. Recomendamos que consultes as respetivas políticas de privacidade.</p>
-      <p>As ligações para o Instagram, o Facebook e o WhatsApp levam-te a plataformas da Meta, que têm as suas próprias políticas de privacidade.</p>
-
-      <h3>6. Partilha de dados</h3>
-      <p>Não vendemos nem cedemos os teus dados a terceiros para fins de marketing. Podemos recorrer a prestadores de serviços necessários à atividade (por exemplo, email, mensagens, contabilidade e gráficas de impressão), que só tratam os dados para esse fim. Quando algum deles esteja fora do Espaço Económico Europeu, exigimos as garantias previstas na lei.</p>
-
-      <h3>7. Durante quanto tempo guardamos os dados</h3>
-      <p>Guardamos os dados apenas pelo tempo necessário para responder ao teu pedido e, se houver contrato, pelos prazos legais aplicáveis (por exemplo, fiscais e contabilísticos). Depois disso, os dados são eliminados ou anonimizados.</p>
-
-      <h3>8. Os teus direitos</h3>
-      <p>Nos termos do RGPD, podes a qualquer momento:</p>
-      <ul>
-        <li>aceder aos teus dados e pedir a sua retificação;</li>
-        <li>pedir o apagamento dos dados ou a limitação do seu tratamento;</li>
-        <li>opor-te ao tratamento e pedir a portabilidade dos dados;</li>
-        <li>retirar o consentimento, sem afetar o tratamento já feito.</li>
-      </ul>
-      <p>Para exerceres estes direitos, envia um email para <a href="mailto:kellycarolina4615@gmail.com">kellycarolina4615@gmail.com</a>.</p>
-
-      <h3>9. Reclamações</h3>
-      <p>Se considerares que os teus dados foram tratados de forma indevida, podes apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), em <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>.</p>
-
-      <h3>10. Alterações a esta política</h3>
-      <p>Podemos atualizar esta política sempre que necessário. A versão em vigor é a que estiver publicada neste website, com a data da última atualização.</p>
+      <h3>1. Responsável</h3>
+      <p>WILD, estúdio de design gráfico em Amarante, Portugal (titular: [NOME COMPLETO], NIF [NIF]). Contacto: <a href="mailto:kellycarolina4615@gmail.com">kellycarolina4615@gmail.com</a>.</p>
+      <h3>2. Dados recolhidos</h3>
+      <p>Este website não tem formulários nem contas de utilizador. Só tratamos os dados que enviares voluntariamente por email ou WhatsApp: nome, email, telefone e conteúdo da mensagem.</p>
+      <h3>3. Finalidades e fundamento</h3>
+      <p>Responder a pedidos de contacto e orçamento, executar os serviços contratados e cumprir obrigações legais (como a faturação), com base no consentimento, em diligências pré-contratuais, na execução de contrato e na lei (artigo 6.º do RGPD).</p>
+      <h3>4. Cookies e terceiros</h3>
+      <p>Não usamos cookies de rastreio nem de publicidade. O website carrega recursos de terceiros (Google Fonts, jsDelivr, unpkg e Unsplash) e está alojado no GitHub Pages, cujos servidores podem registar o teu IP e dados técnicos. As ligações para Instagram, Facebook e WhatsApp levam a plataformas da Meta, com políticas próprias.</p>
+      <h3>5. Partilha e conservação</h3>
+      <p>Não vendemos nem cedemos dados para marketing. Podemos recorrer a prestadores necessários à atividade (email, mensagens, contabilidade, gráficas). Guardamos os dados só pelo tempo necessário e pelos prazos legais aplicáveis.</p>
+      <h3>6. Direitos e reclamações</h3>
+      <p>Podes pedir acesso, retificação, apagamento, limitação, portabilidade ou oposição, e retirar o consentimento, por email. Podes reclamar à CNPD em <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>.</p>
     </div>
   </dialog>
 
-  <dialog id="modal-termos" class="modal" aria-labelledby="titulo-termos">
-    <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-white/80 bg-[#FFFDF7]/90 px-6 py-4 backdrop-blur-xl sm:px-8">
-      <h2 id="titulo-termos" class="font-display text-xl font-extrabold">Termos e Condições</h2>
-      <button type="button" data-fechar aria-label="Fechar" class="rounded-full p-2 transition hover:bg-black/5"><i data-lucide="x" class="h-5 w-5"></i></button>
-    </div>
-    <div class="legal px-6 pb-8 pt-2 sm:px-8">
+  <dialog id="m-termos" class="modal" aria-labelledby="t-termos" data-lenis-prevent>
+    <div class="m-head"><h2 id="t-termos">Termos e Condições</h2><button type="button" data-fechar aria-label="Fechar"><i class="ph-light ph-x"></i></button></div>
+    <div class="legal">
       <p>Última atualização: dezembro de 2026.</p>
-
-      <h3>1. Aceitação e âmbito</h3>
-      <p>Ao utilizares este website, propriedade da WILD ([NOME COMPLETO], NIF [NIF], Amarante, Portugal), aceitas os presentes termos. O website serve para apresentar o estúdio, o portefólio e os serviços, e não permite contratar nem pagar serviços diretamente.</p>
-
-      <h3>2. Serviços</h3>
-      <p>A WILD presta serviços de design gráfico, gestão de redes sociais, criação de websites e lojas online e impressão. Cada serviço é contratado através de orçamento ou proposta aceite por escrito (incluindo por email), que prevalece sobre estes termos no que respeita ao trabalho a realizar.</p>
-
-      <h3>3. Orçamentos, prazos e pagamentos</h3>
-      <ul>
-        <li>Os orçamentos são válidos durante o prazo neles indicado.</li>
-        <li>O trabalho começa após a aceitação do orçamento e o pagamento do sinal acordado.</li>
-        <li>Os prazos de entrega dependem do envio atempado dos conteúdos e das aprovações por parte do cliente.</li>
-        <li>O número de revisões incluídas consta da proposta; alterações adicionais podem ser orçamentadas à parte.</li>
-        <li>Nos trabalhos de impressão, a produção só avança depois de o cliente aprovar a prova final. Os erros em ficheiros ou textos aprovados são da responsabilidade do cliente.</li>
-      </ul>
-
-      <h3>4. Propriedade intelectual</h3>
-      <p>Os textos, imagens, logótipo, layouts e restantes conteúdos deste website pertencem à WILD ou são usados com autorização, e não podem ser copiados ou reutilizados sem consentimento prévio.</p>
-      <p>Os trabalhos apresentados no portefólio foram realizados para clientes e continuam a pertencer aos respetivos titulares. Salvo acordo em contrário, os direitos sobre os trabalhos entregues passam para o cliente após o pagamento integral, e a WILD pode mostrá-los no seu portefólio. Fontes, imagens e outros recursos de terceiros estão sujeitos às respetivas licenças.</p>
-
-      <h3>5. Limitação de responsabilidade</h3>
-      <p>Fazemos o possível para que a informação do website esteja correta e atualizada, mas não garantimos que esteja sempre disponível ou livre de erros. Os resultados de ações em redes sociais, como alcance ou vendas, dependem de fatores que não controlamos e não podem ser garantidos.</p>
-
-      <h3>6. Ligações externas</h3>
-      <p>O website contém ligações para sites e plataformas de terceiros (como Instagram, Facebook e WhatsApp). A WILD não controla nem se responsabiliza pelos seus conteúdos ou políticas.</p>
-
-      <h3>7. Reclamações</h3>
-      <p>Podes apresentar reclamações através do Livro de Reclamações Eletrónico, em <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a>. Como consumidor, podes também recorrer às entidades de resolução alternativa de litígios de consumo, listadas no Portal do Consumidor (<a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>).</p>
-
-      <h3>8. Lei aplicável e foro</h3>
-      <p>Estes termos regem-se pela lei portuguesa. Qualquer litígio será resolvido pelos tribunais portugueses competentes, sem prejuízo dos direitos que a lei reconhece aos consumidores.</p>
-
-      <h3>9. Alterações e contacto</h3>
-      <p>Podemos alterar estes termos a qualquer momento; a versão em vigor é a publicada neste website. Para qualquer questão, escreve para <a href="mailto:kellycarolina4615@gmail.com">kellycarolina4615@gmail.com</a>.</p>
+      <h3>1. Âmbito</h3>
+      <p>Este website pertence à WILD ([NOME COMPLETO], NIF [NIF], Amarante, Portugal) e serve para apresentar o estúdio, o portefólio e os serviços. Não permite contratar nem pagar serviços diretamente.</p>
+      <h3>2. Serviços e orçamentos</h3>
+      <p>A WILD presta serviços de design gráfico, gestão de redes sociais, websites e lojas online e impressão. Cada serviço é contratado por orçamento aceite por escrito, que prevalece sobre estes termos. O trabalho começa após a aceitação e o pagamento do sinal acordado; os prazos dependem da entrega atempada de conteúdos e aprovações; as revisões incluídas constam da proposta. Na impressão, a produção só avança após aprovação da prova final.</p>
+      <h3>3. Propriedade intelectual</h3>
+      <p>Os conteúdos deste website pertencem à WILD ou são usados com autorização. Os trabalhos do portefólio pertencem aos respetivos clientes. Salvo acordo em contrário, os direitos sobre os trabalhos entregues passam para o cliente após o pagamento integral, podendo a WILD mostrá-los no portefólio.</p>
+      <h3>4. Responsabilidade e ligações</h3>
+      <p>Não garantimos disponibilidade contínua do website nem resultados em redes sociais (alcance, vendas). Não controlamos os sites de terceiros para onde o website liga.</p>
+      <h3>5. Reclamações, lei e foro</h3>
+      <p>Podes reclamar em <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a> ou recorrer às entidades de resolução alternativa de litígios (<a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>). Aplica-se a lei portuguesa e os tribunais portugueses competentes, sem prejuízo dos direitos do consumidor. Contacto: <a href="mailto:kellycarolina4615@gmail.com">kellycarolina4615@gmail.com</a>.</p>
     </div>
   </dialog>
 
-  <!-- Ícones Lucide via CDN -->
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <script>
-    // Desenhar os ícones
-    lucide.createIcons();
-
-    // Ano atual no rodapé
-    document.getElementById('ano').textContent = new Date().getFullYear();
-
-    // Menu móvel
-    const menuBtn = document.getElementById('menu-btn');
-    const menuMovel = document.getElementById('menu-movel');
-    menuBtn.addEventListener('click', () => {
-      const aberto = menuMovel.classList.toggle('hidden') === false;
-      menuBtn.setAttribute('aria-expanded', String(aberto));
-    });
-    menuMovel.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        menuMovel.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      })
-    );
-
-    // Copiar email com um clique + aviso "Copiado!"
-    const botaoCopiar = document.getElementById('copiar-email');
-    const aviso = document.getElementById('aviso-copiado');
-    let temporizador;
-
-    async function copiarTexto(texto) {
-      try {
-        await navigator.clipboard.writeText(texto);
-      } catch (e) {
-        // Alternativa para navegadores mais antigos
-        const campo = document.createElement('textarea');
-        campo.value = texto;
-        campo.style.position = 'fixed';
-        campo.style.opacity = '0';
-        document.body.appendChild(campo);
-        campo.select();
-        document.execCommand('copy');
-        document.body.removeChild(campo);
-      }
-    }
-
-    botaoCopiar.addEventListener('click', async () => {
-      await copiarTexto(botaoCopiar.dataset.email);
-      aviso.classList.remove('hidden');
-      aviso.classList.add('inline-flex', 'toast-copiado');
-      clearTimeout(temporizador);
-      temporizador = setTimeout(() => {
-        aviso.classList.add('hidden');
-        aviso.classList.remove('inline-flex', 'toast-copiado');
-      }, 2000);
-    });
-
-    // Janelas de Política de Privacidade e Termos e Condições
-    document.querySelectorAll('[data-abrir]').forEach((btn) =>
-      btn.addEventListener('click', () => document.getElementById(btn.dataset.abrir).showModal())
-    );
-    document.querySelectorAll('dialog.modal').forEach((dlg) => {
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // clicar fora fecha
-      dlg.querySelectorAll('[data-fechar]').forEach((b) => b.addEventListener('click', () => dlg.close()));
-    });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="./assets/js/main.js"></script>
 </body>
 </html>
