@@ -165,6 +165,7 @@ main > section.sec:nth-of-type(even)::after{right:auto;left:-20%}
 .proj{grid-column:span 6;perspective:1000px}
 .proj:nth-child(4n+1){grid-column:span 7} .proj:nth-child(4n+2){grid-column:span 5}
 .proj:nth-child(4n+3){grid-column:span 5} .proj:nth-child(4n+4){grid-column:span 7}
+.proj:last-child:nth-child(4n+1){grid-column:1/-1}
 .proj.is-hidden{display:none}
 .proj-btn{display:block;width:100%;text-align:left}
 .proj-card{position:relative;height:clamp(300px,36vw,540px);border-radius:var(--r);overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--out)}

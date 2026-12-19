@@ -123,6 +123,21 @@ window.CONTEUDO = {
       link: "https://pauloalvesterapias.pt",
       cor: "branco",
       mostrar: true
+    },
+    {
+      titulo: "WILD — Website do estúdio",
+      categoria: "Websites",
+      descricao: "O site da própria WILD: a palavra WILD desenhada como num programa vetorial, forma 3D que segue o rato, faixas animadas, cartões e pósters em 3D e conteúdo fácil de atualizar.",
+      etiquetas: ["Website", "3D", "Animação", "Portefólio"],
+      capa: "imagens/projetos/site-wild-topo.jpg",
+      imagens: [
+        "imagens/projetos/site-wild-topo.jpg",
+        "imagens/projetos/site-wild-impressao.jpg",
+        "imagens/projetos/site-wild-telemovel.jpg"
+      ],
+      link: "https://www.wildcreative.pt",
+      cor: "bege",
+      mostrar: true
     }
   ],
 
