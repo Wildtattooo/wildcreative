@@ -155,7 +155,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 /* ---------- impressão ---------- */
 .print{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .print-box{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.print-cartoes{background:var(--preto);color:var(--bege)}
+.print-cartoes{background:var(--branco);color:var(--preto)}
 .print-posters{background:var(--areia)}
 .palco{position:relative;height:clamp(320px,34vw,480px);display:grid;place-items:center;perspective:1400px}
 .print-txt{padding:clamp(1.5rem,3vw,2.5rem);padding-top:0}
@@ -173,7 +173,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .verso{background-color:var(--branco);color:var(--preto);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;padding:8%}
 .verso b{font-size:1.4rem;letter-spacing:-.03em}
 .face.com-imagem > *{display:none}
-.cartao-sombra{position:absolute;bottom:14%;width:50%;height:18px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(16px);z-index:-1}
+.cartao-sombra{position:absolute;bottom:14%;width:50%;height:18px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(16px);z-index:-1}
 /* pósters em leque (posição de cada um vem do JS: --r rotação, --x deslocamento, --y subida) */
 .posters{position:relative;width:min(40%,210px);aspect-ratio:1/1.454}
 .poster{--r:0;--x:0;--y:0;position:absolute;inset:0;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 30px 50px -22px rgba(17,17,17,.6);

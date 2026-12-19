@@ -124,9 +124,9 @@ window.CONTEUDO = {
     texto: "Desenho, preparo os ficheiros para a gráfica e acompanho a impressão até ao produto final.",
     cartoes: {
       nome: "Cartões de visita",
-      texto: "Cartões com acabamentos à escolha: papel texturado, mate, verniz ou cantos redondos.",
-      frente: "",
-      verso: ""
+      texto: "Cartões com acabamentos à escolha: papel texturado, mate, verniz ou cantos redondos. Na imagem: cartão da MT Mobiliário.",
+      frente: "imagens/impressao/cartao-mt-frente.jpg",
+      verso: "imagens/impressao/cartao-mt-verso.jpg"
     },
     posters: {
       nome: "Pósters",
