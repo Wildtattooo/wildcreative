@@ -140,7 +140,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .proj.is-hidden{display:none}
 .proj-btn{display:block;width:100%;text-align:left}
 .proj-card{position:relative;height:clamp(300px,36vw,540px);border-radius:var(--r);overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--out)}
-.proj-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--out)}
+.proj-card img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1s var(--out)}
 .proj-btn:hover .proj-card img{transform:scale(1.06)}
 .proj-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(5rem,12vw,9rem)}
 .proj-ph i{opacity:.9;filter:drop-shadow(0 20px 25px rgba(17,17,17,.35));transition:transform .8s var(--out)}

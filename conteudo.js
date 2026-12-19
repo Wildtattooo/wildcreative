@@ -17,11 +17,11 @@ window.CONTEUDO = {
   /* ---------- CONTACTOS ---------- */
   contactos: {
     email: "kellycarolina4615@gmail.com",
-    // ✏️ ALTERAR: número com 351 à frente, sem espaços nem +  (ex.: "351912345678")
-    whatsapp: "351XXXXXXXXX",
+    // número com 351 à frente, sem espaços nem +
+    whatsapp: "351912886085",
     mensagemWhatsapp: "Olá WILD, gostava de falar sobre um projeto.",
-    // ✏️ ALTERAR: links completos das tuas páginas
-    instagram: "",
+    // links completos das tuas páginas (deixa "" para esconder o botão)
+    instagram: "https://www.instagram.com/wildesign.pt/",
     facebook: "",
     localidade: "Amarante, Portugal"
   },
@@ -61,47 +61,56 @@ window.CONTEUDO = {
      cor:      cor do cartão enquanto não há imagem (preto, branco, bege ou areia)                     */
   projetos: [
     {
-      titulo: "CF Flores & Personalizados",
-      categoria: "Lojas online",
-      descricao: "Loja online nos CTT para um negócio de flores e artigos personalizados em Felgueiras: identidade, cores e montagem da loja.",
-      etiquetas: ["Loja CTT", "Identidade", "E-commerce"],
-      capa: "",
-      imagens: [],
-      link: "",
-      cor: "branco",
-      mostrar: true
-    },
-    {
-      titulo: "Gestão de redes sociais",
+      titulo: "Paulo Alves Terapias — Redes sociais",
       categoria: "Redes sociais",
-      descricao: "Publicações e carrosséis para Instagram e Facebook, com linha gráfica própria para cada marca.",
-      etiquetas: ["Instagram", "Carrosséis", "Conteúdo"],
-      capa: "",
-      imagens: [],
+      descricao: "Gestão de Instagram e Facebook para um espaço de terapias holísticas e autoconhecimento: publicações sobre bem-estar emocional, limites, autoestima e meditação, com uma linha gráfica calma e acolhedora.",
+      etiquetas: ["Instagram", "Facebook", "Publicações", "Bem-estar"],
+      capa: "imagens/projetos/paulo-alves-capa-redes.jpg",
+      imagens: [
+        "imagens/projetos/paulo-alves-01-sobrecarga-emocional.jpg",
+        "imagens/projetos/paulo-alves-02-limites-pessoais.jpg",
+        "imagens/projetos/paulo-alves-03-quer-mudar.jpg",
+        "imagens/projetos/paulo-alves-04-autocritica-amor-proprio.jpg",
+        "imagens/projetos/paulo-alves-05-cigarro.jpg",
+        "imagens/projetos/paulo-alves-06-respeitar-limites.jpg",
+        "imagens/projetos/paulo-alves-07-meditacao-guiada.jpg"
+      ],
       link: "",
       cor: "preto",
       mostrar: true
     },
     {
-      titulo: "Website — em breve",
-      categoria: "Websites",
-      descricao: "Substitui pelo primeiro site que fizeste.",
-      etiquetas: ["Website"],
+      titulo: "CF Flores & Personalizados",
+      categoria: "Lojas online",
+      descricao: "Loja online nos CTT para um negócio de flores e artigos personalizados em Felgueiras. Em construção.",
+      etiquetas: ["Loja CTT", "E-commerce", "Em construção"],
       capa: "",
       imagens: [],
+      // quando a loja estiver pronta: link: "https://cf-personalizados.lojasonlinectt.pt",
       link: "",
+      cor: "bege",
+      mostrar: true
+    },
+    {
+      titulo: "MT Mobiliário",
+      categoria: "Websites",
+      descricao: "Website para uma carpintaria de mobiliário por medida: portfólio de obras, sobre nós, contactos e pedido de orçamento.",
+      etiquetas: ["Website", "Portfólio", "Orçamentos"],
+      capa: "imagens/projetos/site-mt-mobiliario.jpg",
+      imagens: [],
+      link: "https://mtmobiliario.com",
       cor: "areia",
       mostrar: true
     },
     {
-      titulo: "Website — em breve",
+      titulo: "Paulo Alves Terapias — Website",
       categoria: "Websites",
-      descricao: "Substitui pelo segundo site que fizeste.",
-      etiquetas: ["Website"],
-      capa: "",
+      descricao: "Website para terapias holísticas (Reiki, Hipnose, EFT e Regressão), com serviços, sobre, contactos e marcações.",
+      etiquetas: ["Website", "Marcações", "Bem-estar"],
+      capa: "imagens/projetos/site-paulo-alves-terapias.jpg",
       imagens: [],
-      link: "",
-      cor: "bege",
+      link: "https://pauloalvesterapias.pt",
+      cor: "branco",
       mostrar: true
     }
   ],

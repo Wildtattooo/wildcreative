@@ -89,7 +89,7 @@
     const b = e.target.closest("[data-proj]"); if (!b) return;
     const p = projetos[+b.dataset.proj];
     $("#p-titulo").textContent = p.titulo;
-    const imgs = [p.capa, ...(p.imagens || [])].filter(Boolean);
+    const imgs = (p.imagens && p.imagens.length ? p.imagens : [p.capa]).filter(Boolean);
     $("#p-corpo").innerHTML = `
       <p class="mono">${esc(p.categoria)}</p>
       <p class="lead" style="margin-top:.75rem">${esc(p.descricao)}</p>
