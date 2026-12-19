@@ -8,7 +8,16 @@
   <meta name="theme-color" content="#E8DFC9" />
   <meta property="og:title" content="WILD · Estúdio de design gráfico" />
   <meta property="og:description" content="Damos imagem às marcas no ecrã e no papel." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23111111%22/><text x=%2250%22 y=%2272%22 font-size=%2264%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23E8DFC9%22>W</text></svg>" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="imagens/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.wildcreative.pt/" />
+  <meta property="og:image" content="https://www.wildcreative.pt/imagens/partilha.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -70,7 +79,14 @@
     </section>
 
     <!-- FAIXA -->
-    <div class="strip strip-orange" aria-hidden="true"><div class="strip-track" data-strip="servicos"></div></div>
+    <!-- FAIXA EM ONDA: o texto corre por cima de uma curva e acelera com o scroll -->
+    <div class="onda" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice">
+        <path class="onda-guia" d="M-200 190 C 100 80, 380 290, 720 180 S 1300 70, 1640 180" />
+        <path id="onda-caminho" class="onda-fita" d="M-200 130 C 100 20, 380 230, 720 120 S 1300 10, 1640 120" />
+        <text class="onda-texto" dy=".35em"><textPath href="#onda-caminho" id="onda-tp"></textPath></text>
+      </svg>
+    </div>
 
     <!-- SOBRE -->
     <section id="sobre" class="sec wrap about">
@@ -89,6 +105,15 @@
         <h2 class="big reveal">O que faço pela tua marca</h2>
       </div>
       <div class="services" id="servicos-lista"></div>
+    </section>
+
+    <!-- COMO TRABALHO -->
+    <section id="processo" class="sec wrap">
+      <div class="sec-head">
+        <p class="kicker mono">Como trabalho</p>
+        <h2 class="big reveal" data-c="processo.titulo"></h2>
+      </div>
+      <ol class="passos" id="passos"></ol>
     </section>
 
     <!-- PROJETOS -->
@@ -139,7 +164,11 @@
     </section>
 
     <!-- FERRAMENTAS -->
-    <div class="strip strip-dark" aria-label="Ferramentas"><div class="strip-track" data-strip="ferramentas"></div></div>
+    <!-- FITAS CRUZADAS COM AS FERRAMENTAS -->
+    <div class="fitas" aria-label="Ferramentas que uso">
+      <div class="fita fita-a"><div class="fita-track" data-strip="ferramentas"></div></div>
+      <div class="fita fita-b" aria-hidden="true"><div class="fita-track inverso" data-strip="ferramentas"></div></div>
+    </div>
 
     <!-- CONTACTO -->
     <section id="contacto" class="contact wrap">

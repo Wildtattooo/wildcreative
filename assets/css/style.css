@@ -94,16 +94,35 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .dot{width:9px;height:9px;border-radius:50%;background:var(--preto);box-shadow:0 0 0 0 rgba(17,17,17,.5);animation:pulso 2s infinite}
 @keyframes pulso{70%{box-shadow:0 0 0 10px rgba(17,17,17,0)}100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}}
 
-/* ---------- faixas em movimento ---------- */
-.strip{overflow:hidden;padding:1.1rem 0;white-space:nowrap}
-.strip-orange{background:var(--preto);color:var(--branco);rotate:-1.5deg;margin:-1.5rem -2vw 0;position:relative;z-index:5}
-.strip-dark{background:var(--preto);color:var(--bege)}
-.strip-track{display:inline-flex;gap:2.5rem;animation:passar 28s linear infinite;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:700;letter-spacing:-.03em}
-.strip-track span{display:inline-flex;align-items:center;gap:2.5rem}
-.strip-track span::after{content:"✳";font-size:.8em}
+/* ---------- faixa em onda ---------- */
+.onda{position:relative;z-index:5;margin-top:-3rem;height:clamp(150px,17vw,250px);pointer-events:none}
+.onda svg{width:100%;height:100%;overflow:visible}
+.onda-fita{fill:none;stroke:var(--preto);stroke-width:78}
+.onda-guia{fill:none;stroke:var(--preto);stroke-width:1.5;stroke-dasharray:6 8;opacity:.35}
+.onda-texto{font:700 34px var(--f);letter-spacing:-.02em;fill:var(--bege)}
+
+/* ---------- fitas cruzadas ---------- */
+.fitas{position:relative;height:clamp(180px,18vw,240px);overflow:hidden;display:grid;place-items:center}
+.fita{position:absolute;left:-5vw;right:-5vw;padding:1rem 0;white-space:nowrap;overflow:hidden}
+.fita-a{background:var(--preto);color:var(--bege);rotate:-4deg;z-index:2;box-shadow:0 20px 40px -20px rgba(17,17,17,.6)}
+.fita-b{background:var(--bege-claro);color:var(--preto);rotate:3deg;border-block:1.5px solid var(--preto)}
+.fita-track{display:inline-flex;gap:2rem;animation:passar 32s linear infinite;font-size:clamp(1.3rem,2.8vw,2.2rem);font-weight:800;letter-spacing:-.03em}
+.fita-track.inverso{animation-direction:reverse}
+.fita-track span{display:inline-flex;align-items:center;gap:2rem}
+.fita-track span::after{content:"";width:.5em;height:.5em;border:2px solid currentColor;rotate:45deg}
+.fita-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--bege)}
+.fita-b .fita-track span:nth-child(even){-webkit-text-stroke-color:var(--preto)}
 @keyframes passar{to{transform:translateX(-50%)}}
 
 /* ---------- secções ---------- */
+/* fundo difuminado: um brilho branco no topo de cada secção faz a divisão,
+   e uma mancha cor de areia num dos lados dá profundidade */
+main{overflow-x:clip}
+main > section.sec{position:relative;isolation:isolate}
+main > section.sec::before,main > section.sec::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+main > section.sec::before{left:-10%;right:-10%;top:-160px;height:320px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0))}
+main > section.sec::after{width:min(70vw,900px);aspect-ratio:1;bottom:-25%;right:-20%;border-radius:50%;background:radial-gradient(closest-side,rgba(203,190,159,.55),rgba(203,190,159,0))}
+main > section.sec:nth-of-type(even)::after{right:auto;left:-20%}
 .sec{padding-block:clamp(5rem,12vw,9rem)}
 .kicker{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.25rem}
 .kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--preto)}
@@ -115,6 +134,15 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .numbers{display:grid;gap:1rem}
 .numbers li{display:flex;align-items:baseline;gap:1rem;padding-bottom:1rem;border-bottom:1.5px solid rgba(17,17,17,.2)}
 .numbers b{font-size:clamp(3rem,6vw,4.5rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--preto);min-width:3ch}
+
+/* ---------- como trabalho ---------- */
+.passos{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:passo}
+.passos::before{content:"";position:absolute;top:9px;left:9px;right:9px;height:0;border-top:2px dashed var(--preto);transform-origin:left;transform:scaleX(var(--linha,1))}
+.passo{position:relative;padding-top:2.75rem}
+.passo .no{position:absolute;top:0;left:0;width:20px;height:20px;background:var(--branco);border:2px solid var(--preto)}
+.passo .num{display:block;margin-bottom:.75rem;opacity:.6}
+.passo h3{font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.6rem}
+.passo p{max-width:30ch}
 
 /* ---------- serviços (cartões 3D) ---------- */
 .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);perspective:1200px}
@@ -207,7 +235,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .folha.vazia{background:var(--bege-claro)}
 
 /* ---------- contacto ---------- */
-.contact{background:var(--preto);color:var(--bege);padding-block:clamp(5rem,12vw,9rem)}
+.contact{position:relative;z-index:1;background:var(--preto);color:var(--bege);padding-block:clamp(5rem,12vw,9rem)}
 .contact .kicker::before{background:var(--bege)}
 .contact-title{font-size:clamp(3rem,10vw,9rem);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-bottom:2rem}
 .contact-title em{font-style:normal;color:var(--areia)}
@@ -262,6 +290,11 @@ body.menu-open .wa-fixo{opacity:0;pointer-events:none}
   .tag-olive{top:52%} .tag-light{top:56%}
   .status{display:none}
   .about-cols,.services,.print,.print-flyers{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr;gap:2rem;padding-left:2.5rem}
+  .passos::before{top:9px;bottom:9px;left:9px;right:auto;width:0;height:auto;border-top:0;border-left:2px dashed var(--preto);transform-origin:top;transform:scaleY(var(--linha,1))}
+  .passo{padding-top:0}
+  .passo .no{left:-2.5rem}
+  .onda{margin-top:-2rem}
   .proj,.proj:nth-child(n){grid-column:1/-1}
 }
 

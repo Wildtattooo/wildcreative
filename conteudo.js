@@ -53,6 +53,17 @@ window.CONTEUDO = {
     { titulo: "Impressão", texto: "Da preparação dos ficheiros ao material impresso na tua mão.", cor: "bege", icone: "ph-printer" }
   ],
 
+  /* ---------- COMO TRABALHO (4 passos) ---------- */
+  processo: {
+    titulo: "Do primeiro olá ao produto final",
+    passos: [
+      { titulo: "Conversa", texto: "Falamos por WhatsApp ou email sobre a tua marca, o que precisas e para quando." },
+      { titulo: "Proposta", texto: "Envio um orçamento por escrito com o que está incluído, prazos e revisões. Começamos com a tua aceitação e o sinal." },
+      { titulo: "Criação", texto: "Desenho e mostro-te as propostas. Ajustamos juntos, dentro das revisões incluídas, até ficar como queres." },
+      { titulo: "Entrega", texto: "Depois da tua aprovação, recebes os ficheiros finais, o site no ar ou o material impresso na mão." }
+    ]
+  },
+
   /* ---------- PROJETOS ----------
      categoria: "Redes sociais", "Lojas online", "Websites" ou "Design"
      capa:     imagem principal do cartão

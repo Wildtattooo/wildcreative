@@ -40,6 +40,42 @@
   [[-20,0],[480,0],[980,0],[-20,150],[980,150],[-20,300],[480,300],[980,300]].forEach(([x,y]) => svgEl("rect", { x: x - 7, y: y - 7, width: 14, height: 14, class: "pega" }, gS));
   svgEl("text", { x: -20, y: -14 }, gS).textContent = "4 objetos selecionados · Camada 1";
 
+  /* ---------- como trabalho ---------- */
+  $("#passos").innerHTML = (C.processo?.passos || []).map((p, i) => `
+    <li class="passo reveal"><span class="no" aria-hidden="true"></span><span class="num mono">Passo 0${i + 1}</span>
+      <h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join("");
+
+  /* ---------- faixa em onda (texto a correr na curva) ---------- */
+  const tp = $("#onda-tp");
+  const unidade = (C.servicos || []).map(s => s.titulo).join("  ✳  ") + "  ✳  ";
+  const REP = 6;
+  tp.textContent = unidade.repeat(REP);
+  let ondaOffset = 0, ondaU = 0, ondaVel = 0;
+  const medirOnda = () => { ondaU = tp.parentNode.getComputedTextLength() / REP; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(medirOnda);
+  const passoOnda = () => {
+    if (ondaU) {
+      ondaOffset -= 1.1 + ondaVel;
+      ondaVel *= .92;
+      if (ondaOffset <= -ondaU) ondaOffset += ondaU;
+      if (ondaOffset > 0) ondaOffset -= ondaU;
+      tp.setAttribute("startOffset", ondaOffset);
+    }
+    requestAnimationFrame(passoOnda);
+  };
+  if (!calmo) requestAnimationFrame(passoOnda);
+
+  /* as fitas e a onda aceleram com o scroll */
+  let yAnt = scrollY;
+  const anims = () => $$(".fita-track").flatMap(el => el.getAnimations ? el.getAnimations() : []);
+  addEventListener("scroll", () => {
+    const dy = scrollY - yAnt; yAnt = scrollY;
+    ondaVel = Math.max(-14, Math.min(14, ondaVel + dy * .25));
+    anims().forEach(a => { a.playbackRate = 1 + Math.min(4, Math.abs(dy) * .15); });
+    clearTimeout(window.__fitas);
+    window.__fitas = setTimeout(() => anims().forEach(a => { a.playbackRate = 1; }), 160);
+  }, { passive: true });
+
   /* ---------- números ---------- */
   $("#numeros").innerHTML = (C.sobre?.numeros || [])
     .map(n => `<li class="reveal"><b>${esc(n.valor)}</b><span>${esc(n.legenda)}</span></li>`).join("");
@@ -47,7 +83,7 @@
   /* ---------- faixas ---------- */
   const faixa = itens => { const s = itens.map(t => `<span>${esc(t)}</span>`).join(""); return s + s; };
   $$("[data-strip]").forEach(el => {
-    const itens = el.dataset.strip === "servicos" ? (C.servicos || []).map(s => s.titulo) : (C.ferramentas || []);
+    const itens = C.ferramentas || [];
     el.innerHTML = faixa([...itens, ...itens]);
   });
 
@@ -263,6 +299,10 @@
     gsap.from(el, { y: 70, opacity: 0, rotate: 1.5, duration: 1.2, ease: "expo.out",
       scrollTrigger: { trigger: el, start: "top 88%" } });
   });
+
+  // linha do "Como trabalho" desenha-se ao descer
+  gsap.fromTo("#passos", { "--linha": 0 }, { "--linha": 1, ease: "none", scrollTrigger: { trigger: "#passos", start: "top 80%", end: "bottom 60%", scrub: true } });
+  gsap.from("#passos .no", { scale: 0, rotate: 45, duration: .6, ease: "back.out(3)", stagger: .2, scrollTrigger: { trigger: "#passos", start: "top 75%" } });
 
   gsap.from(".contact-title", { yPercent: 30, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".contact", start: "top 75%" } });
   gsap.from(".foot-logo", { yPercent: 25, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".foot", start: "top 90%" } });
