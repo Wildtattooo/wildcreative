@@ -15,6 +15,31 @@
   $$("[data-c]").forEach(el => { el.textContent = get(el.dataset.c) || ""; });
   $("#ano").textContent = new Date().getFullYear();
 
+
+  /* ---------- WILD desenhado como num programa vetorial ---------- */
+  const NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); pai && pai.appendChild(e); return e; };
+  const LETRAS = [
+    { d: "M0 20 L68 20 L108 180 L148 20 L200 20 L240 180 L280 20 L348 20 L272 280 L212 280 L174 130 L136 280 L76 280 Z",
+      nos: [[0,20],[68,20],[108,180],[148,20],[200,20],[240,180],[280,20],[348,20],[272,280],[212,280],[174,130],[136,280],[76,280]], alcas: [] },
+    { d: "M380 20 L450 20 L450 280 L380 280 Z", nos: [[380,20],[450,20],[450,280],[380,280]], alcas: [] },
+    { d: "M485 20 L555 20 L555 215 L665 215 L665 280 L485 280 Z", nos: [[485,20],[555,20],[555,215],[665,215],[665,280],[485,280]], alcas: [] },
+    { d: "M695 20 L820 20 C905 20 960 75 960 150 C960 225 905 280 820 280 L695 280 Z M765 85 L765 215 L815 215 C862 215 888 190 888 150 C888 110 862 85 815 85 Z",
+      nos: [[695,20],[820,20],[960,150],[820,280],[695,280],[765,85],[765,215],[815,215],[888,150],[815,85]],
+      alcas: [[820,20,905,20],[960,150,960,75],[960,150,960,225],[820,280,905,280],[815,215,862,215],[888,150,888,190],[888,150,888,110],[815,85,862,85]] }
+  ];
+  const gL = $("#letras"), gN = $("#nos"), gG = $("#guias"), gS = $("#selecao"), pena = $("#pena");
+  const paths = LETRAS.map(l => svgEl("path", { d: l.d, class: "letra", "fill-rule": "evenodd", "fill-opacity": 0, "stroke-width": 2.5 }, gL));
+  [[-60,20,1020,20],[-60,280,1020,280],[0,-40,0,340],[960,-40,960,340]].forEach(([x1,y1,x2,y2]) => svgEl("line", { x1, y1, x2, y2 }, gG));
+  const nosPorLetra = LETRAS.map(l => {
+    const alc = l.alcas.map(([x1,y1,x2,y2]) => { const g = svgEl("g", { class: "alca" }, gN); svgEl("line", { x1, y1, x2, y2 }, g); svgEl("circle", { cx: x2, cy: y2, r: 5 }, g); return g; });
+    const nos = l.nos.map(([x,y]) => svgEl("rect", { x: x - 6, y: y - 6, width: 12, height: 12 }, gN));
+    return { nos, alc };
+  });
+  svgEl("rect", { x: -20, y: 0, width: 1000, height: 300 }, gS);
+  [[-20,0],[480,0],[980,0],[-20,150],[980,150],[-20,300],[480,300],[980,300]].forEach(([x,y]) => svgEl("rect", { x: x - 7, y: y - 7, width: 14, height: 14, class: "pega" }, gS));
+  svgEl("text", { x: -20, y: -14 }, gS).textContent = "4 objetos selecionados · Camada 1";
+
   /* ---------- números ---------- */
   $("#numeros").innerHTML = (C.sobre?.numeros || [])
     .map(n => `<li class="reveal"><b>${esc(n.valor)}</b><span>${esc(n.legenda)}</span></li>`).join("");
@@ -135,11 +160,58 @@
   }, { passive: true });
 
   /* ---------- animações GSAP ---------- */
-  if (calmo || !window.gsap) return;
+  if (calmo || !window.gsap) {
+    [gG, gN, gS, pena].forEach(g => g.style.opacity = 0);
+    paths.forEach(p => { p.setAttribute("fill-opacity", 1); p.setAttribute("stroke-width", 0); });
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.from(".hero-word span", { yPercent: 110, rotate: 8, duration: 1.4, ease: "expo.out", stagger: .08, delay: .15 });
-  gsap.from(".tag", { scale: 0, duration: 1, ease: "back.out(2)", stagger: .1, delay: .7 });
+  /* desenho do WILD: guias → caneta → nós e alças → seleção → preenchimento → letras a flutuar */
+  const estado = $("#estado");
+  const flutuar = () => {
+    paths.forEach((p, i) => {
+      gsap.to(p, { y: i % 2 ? 14 : -14, rotation: i % 2 ? 2 : -2, duration: 2.6 + i * .35, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    });
+    if (!toque) addEventListener("pointermove", e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      paths.forEach((p, i) => gsap.to(p, { x: nx * (18 + i * 10), duration: 1.2, ease: "power3.out", overwrite: "auto" }));
+    }, { passive: true });
+  };
+  const comp = paths.map(p => p.getTotalLength());
+  paths.forEach((p, i) => gsap.set(p, { attr: { "stroke-dasharray": comp[i], "stroke-dashoffset": comp[i] } }));
+  gsap.set([...gN.children, ...gS.children], { opacity: 0 });
+  gsap.set(gG.children, { opacity: 0 });
+  gsap.set(pena, { opacity: 0 });
+  gsap.set("#cena", { opacity: 0 });
+  gsap.set(".tag", { scale: 0 });
+  const msg = txt => () => { estado.textContent = txt; };
+
+  const tl = gsap.timeline({ delay: .3, onComplete: flutuar });
+  tl.to(estado, { opacity: 1, duration: .3, onStart: msg("Ferramenta Caneta · a desenhar") })
+    .to(gG.children, { opacity: 1, duration: .5, stagger: .08 }, "<")
+    .to(pena, { opacity: 1, duration: .2 }, "<.2");
+  paths.forEach((p, i) => {
+    const prog = { v: 0 };
+    const { nos, alc } = nosPorLetra[i];
+    tl.to(prog, { v: 1, duration: .55 + comp[i] / 2600, ease: "power1.inOut",
+        onUpdate() {
+          p.setAttribute("stroke-dashoffset", comp[i] * (1 - prog.v));
+          const pt = p.getPointAtLength(comp[i] * prog.v);
+          pena.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+        } })
+      .to(nos, { opacity: 1, duration: .15, stagger: .04, ease: "back.out(3)" }, "<.1");
+    if (alc.length) tl.to(alc, { opacity: 1, duration: .25, stagger: .06 }, ">-.2");
+  });
+  tl.to(pena, { opacity: 0, duration: .2 })
+    .add(msg("Ferramenta Seleção · 4 objetos"))
+    .to(gS.children, { opacity: 1, duration: .2, stagger: .03 })
+    .add(msg("Preenchimento uniforme · #383B2D"), "+=.35")
+    .to(paths, { attr: { "fill-opacity": 1 }, duration: .6, stagger: .1, ease: "power2.out" })
+    .to(paths, { attr: { "stroke-width": 0 }, duration: .4 }, "<.3")
+    .to([gN, gG, gS, estado], { opacity: 0, duration: .5 }, "<")
+    .fromTo("#cena", { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: 1.4, ease: "expo.out" }, "<")
+    .to(".tag", { scale: 1, duration: 1, ease: "back.out(2)", stagger: .1 }, "<.3");
   gsap.from(".hero-foot > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: .08, delay: .5 });
 
   // as letras afastam-se ao descer

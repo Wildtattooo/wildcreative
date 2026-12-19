@@ -38,9 +38,18 @@
   <main id="conteudo">
     <!-- TOPO COM 3D -->
     <section id="inicio" class="hero">
+      <!-- A palavra WILD é desenhada como num programa vetorial (CorelDRAW/Illustrator):
+           guias, caneta, nós, alças, seleção e preenchimento. O desenho é feito em assets/js/main.js -->
       <h1 class="hero-word" aria-label="WILD">
-        <span>W</span><span>I</span><span>L</span><span>D</span>
+        <svg id="wild" viewBox="-60 -40 1080 380" aria-hidden="true">
+          <g id="guias"></g>
+          <g id="letras"></g>
+          <g id="nos"></g>
+          <g id="selecao"></g>
+          <g id="pena"><path d="M0 0 L5 -17 L21 -33 L33 -21 L17 -5 Z" /><circle cx="11" cy="-11" r="3" /><path d="M21 -33 L27 -39 L39 -27 L33 -21" class="pena-cabo" /></g>
+        </svg>
       </h1>
+      <p class="estado mono" id="estado" aria-hidden="true"></p>
       <canvas id="cena" aria-hidden="true"></canvas>
       <div class="hero-tags" aria-hidden="true">
         <span class="tag tag-orange">Design</span>

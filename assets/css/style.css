@@ -64,10 +64,21 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 /* ---------- topo ---------- */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
   padding:var(--h) var(--pad) clamp(1.5rem,4vh,3rem);background:radial-gradient(120% 80% at 50% 35%,var(--papel) 0%,var(--bege) 60%)}
-.hero-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;
-  font-size:clamp(7rem,31vw,34rem);letter-spacing:-.07em;line-height:.8;color:var(--musgo);user-select:none;padding-bottom:12vh}
-.hero-word span{display:inline-block}
-#cena{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-word{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding-bottom:12vh;pointer-events:none;user-select:none}
+#wild{width:min(94vw,1500px);height:auto;overflow:visible}
+#wild .letra{fill:var(--musgo);stroke:var(--musgo);stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 60%}
+#guias line{stroke:#2A8CFF;stroke-width:1;stroke-dasharray:6 6;opacity:.55;vector-effect:non-scaling-stroke}
+#nos rect{fill:var(--papel);stroke:#2A8CFF;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#nos line{stroke:#2A8CFF;stroke-width:1;vector-effect:non-scaling-stroke}
+#nos circle{fill:#2A8CFF}
+#selecao rect{fill:none;stroke:var(--musgo);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+#selecao .pega{fill:var(--musgo);stroke:none}
+#selecao text{font:500 14px var(--m);fill:var(--musgo)}
+#pena path{fill:var(--laranja);stroke:var(--musgo);stroke-width:2;stroke-linejoin:round}
+#pena .pena-cabo{fill:var(--musgo)}
+#pena circle{fill:var(--musgo)}
+.estado{position:absolute;z-index:4;left:var(--pad);top:calc(var(--h) + 1rem);color:#2A8CFF;opacity:0}
+#cena{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-tags{position:absolute;inset:0;z-index:3;pointer-events:none}
 .tag{position:absolute;padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:clamp(.85rem,1.3vw,1.1rem);box-shadow:0 14px 30px -14px rgba(56,59,45,.55);
   animation:flutuar 6s ease-in-out infinite}
@@ -182,6 +193,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
   .menu-btn{display:inline-flex}
   .hero-foot{grid-template-columns:1fr}
   .hero-word{padding-bottom:22vh}
+  .estado{display:none}
   .tag-olive{top:52%} .tag-light{top:56%}
   .status{display:none}
   .about-cols,.services{grid-template-columns:1fr}
