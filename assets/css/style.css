@@ -86,7 +86,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .tag-olive{background:var(--areia);color:var(--preto);top:58%;left:13%;rotate:5deg;animation-delay:-3s}
 .tag-light{background:var(--bege-claro);border:1.5px solid var(--preto);top:62%;right:14%;rotate:-6deg;animation-delay:-4.5s}
 @keyframes flutuar{50%{translate:0 -14px}}
-.hero-foot{position:relative;z-index:4;padding-right:76px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 2rem}
+.hero-foot{position:relative;z-index:6;padding-right:76px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 2rem}
 .hero-foot .mono{grid-column:1/-1}
 .hero-line{font-size:clamp(1.4rem,2.8vw,2.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;max-width:22ch}
 .hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -95,8 +95,8 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 @keyframes pulso{70%{box-shadow:0 0 0 10px rgba(17,17,17,0)}100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}}
 
 /* ---------- faixa em onda ---------- */
-.onda{position:relative;z-index:5;margin-top:-3rem;height:clamp(150px,17vw,250px);pointer-events:none}
-.onda svg{width:100%;height:100%;overflow:visible}
+.onda{position:relative;z-index:5;margin-top:0;height:max(150px,18.06vw);pointer-events:none}
+.onda svg{width:100%;height:100%;overflow:hidden}
 .onda-fita{fill:none;stroke:var(--preto);stroke-width:78}
 .onda-guia{fill:none;stroke:var(--preto);stroke-width:1.5;stroke-dasharray:6 8;opacity:.35}
 .onda-texto{font:700 34px var(--f);letter-spacing:-.02em;fill:var(--bege)}
@@ -294,7 +294,7 @@ body.menu-open .wa-fixo{opacity:0;pointer-events:none}
   .passos::before{top:9px;bottom:9px;left:9px;right:auto;width:0;height:auto;border-top:0;border-left:2px dashed var(--preto);transform-origin:top;transform:scaleY(var(--linha,1))}
   .passo{padding-top:0}
   .passo .no{left:-2.5rem}
-  .onda{margin-top:-2rem}
+  .onda{margin-top:0}
   .proj,.proj:nth-child(n){grid-column:1/-1}
 }
 
