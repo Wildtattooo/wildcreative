@@ -137,6 +137,14 @@ window.CONTEUDO = {
         "imagens/impressao/poster-flamingo.jpg",
         "imagens/impressao/poster-caveira-van-gogh.jpg"
       ]
+    },
+    // Flyers: põe até 3 imagens (A5/A4). O primeiro fica por cima da pilha.
+    flyers: {
+      nome: "Flyers",
+      texto: "Flyers para eventos, retiros, promoções e inaugurações, prontos a distribuir. Na imagem: retiro Respira & Renasce, da Paulo Alves Terapias.",
+      imagens: [
+        "imagens/impressao/flyer-respira-e-renasce.jpg"
+      ]
     }
   },
 

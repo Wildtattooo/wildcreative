@@ -86,7 +86,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .tag-olive{background:var(--areia);color:var(--preto);top:58%;left:13%;rotate:5deg;animation-delay:-3s}
 .tag-light{background:var(--bege-claro);border:1.5px solid var(--preto);top:62%;right:14%;rotate:-6deg;animation-delay:-4.5s}
 @keyframes flutuar{50%{translate:0 -14px}}
-.hero-foot{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 2rem}
+.hero-foot{position:relative;z-index:4;padding-right:76px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 2rem}
 .hero-foot .mono{grid-column:1/-1}
 .hero-line{font-size:clamp(1.4rem,2.8vw,2.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;max-width:22ch}
 .hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -191,6 +191,21 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .print-posters{cursor:pointer}
 .gallery.ao-alto{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 
+/* flyers: pilha deitada que se levanta */
+.print-flyers{grid-column:1/-1;background:var(--preto);color:var(--bege);display:grid;grid-template-columns:1.3fr 1fr;align-items:center;cursor:pointer}
+.print-flyers .palco{height:clamp(380px,42vw,600px);perspective:1600px}
+.print-flyers .print-txt{padding-top:clamp(1.5rem,3vw,2.5rem)}
+.pilha{position:relative;width:min(46%,300px);aspect-ratio:1/1.414;transform-style:preserve-3d;
+  transform:rotateX(52deg) rotateZ(-28deg) translateY(6%);transition:transform 1.1s var(--out)}
+.print-flyers:hover .pilha,.print-flyers:focus-within .pilha{transform:rotateX(8deg) rotateZ(-4deg) translateY(-2%)}
+.folha{position:absolute;inset:0;border-radius:4px;background:var(--branco) center/cover no-repeat;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 40px 60px -25px rgba(0,0,0,.8);transition:transform 1.1s var(--out)}
+.folha:nth-child(2){transform:translateZ(-6px) rotateZ(5deg) translate(4%,2%)}
+.folha:nth-child(3){transform:translateZ(-12px) rotateZ(-6deg) translate(-5%,3%)}
+.print-flyers:hover .folha:nth-child(2){transform:translateZ(-40px) rotateZ(10deg) translate(26%,4%)}
+.print-flyers:hover .folha:nth-child(3){transform:translateZ(-80px) rotateZ(-12deg) translate(-28%,6%)}
+.folha.vazia{background:var(--bege-claro)}
+
 /* ---------- contacto ---------- */
 .contact{background:var(--preto);color:var(--bege);padding-block:clamp(5rem,12vw,9rem)}
 .contact .kicker::before{background:var(--bege)}
@@ -205,6 +220,18 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .foot-links{display:flex;gap:1.25rem;flex-wrap:wrap}
 .foot-links button,.foot-links a{text-transform:uppercase}
 .foot-links button:hover,.foot-links a:hover{color:var(--areia)}
+
+/* ---------- botão fixo do WhatsApp ---------- */
+.wa-fixo{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:clamp(1rem,2.5vw,1.75rem);z-index:70;width:60px;height:60px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.9rem;background:var(--preto);color:var(--bege);
+  box-shadow:0 14px 30px -10px rgba(17,17,17,.55),0 0 0 3px var(--bege);transition:transform .4s var(--out),background .3s,color .3s}
+.wa-fixo:hover{transform:scale(1.08);background:var(--bege);color:var(--preto)}
+.wa-fixo[hidden]{display:none}
+.wa-fixo::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(17,17,17,.45);animation:pulso 2.4s infinite}
+.wa-dica{position:absolute;right:calc(100% + .75rem);white-space:nowrap;padding:.5rem .9rem;border-radius:999px;background:var(--preto);color:var(--bege);
+  font:600 .9rem var(--f);opacity:0;transform:translateX(8px);transition:opacity .3s,transform .4s var(--out);pointer-events:none}
+.wa-fixo:hover .wa-dica,.wa-fixo:focus-visible .wa-dica{opacity:1;transform:none}
+body.menu-open .wa-fixo{opacity:0;pointer-events:none}
 
 /* ---------- janelas ---------- */
 .modal{margin:auto;width:min(720px,calc(100% - 2rem));max-height:calc(100svh - 2rem);border:0;border-radius:var(--r);background:var(--branco);color:var(--preto);padding:0;overflow:auto}
@@ -234,7 +261,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
   .estado{display:none}
   .tag-olive{top:52%} .tag-light{top:56%}
   .status{display:none}
-  .about-cols,.services,.print{grid-template-columns:1fr}
+  .about-cols,.services,.print,.print-flyers{grid-template-columns:1fr}
   .proj,.proj:nth-child(n){grid-column:1/-1}
 }
 

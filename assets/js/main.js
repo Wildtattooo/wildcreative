@@ -120,6 +120,17 @@
     el.style.setProperty("--y", 8 - Math.abs(d) * 3);
     el.style.zIndex = 10 - Math.round(Math.abs(d) * 2);
   });
+  // flyers: pilha com o primeiro por cima (sempre 3 folhas para dar volume)
+  const imgsFlyers = (imp.flyers?.imagens || []).filter(Boolean).slice(0, 3);
+  const folhas = [0, 1, 2].map(i => imgsFlyers[i] || imgsFlyers[0] || "");
+  $("#pilha").innerHTML = folhas.map(src => `<div class="folha${src ? "" : " vazia"}"${src ? ` style="background-image:url('${encodeURI(src)}')"` : ""}></div>`).join("");
+  $$("#pilha .folha").forEach((f, i) => { f.style.zIndex = 3 - i; });
+  if (imgsFlyers.length) $("#bloco-flyers").addEventListener("click", () => {
+    $("#p-titulo").textContent = imp.flyers.nome;
+    $("#p-corpo").innerHTML = `<p class="lead">${esc(imp.flyers.texto)}</p>
+      <div class="gallery ao-alto">${imgsFlyers.map(src => `<img src="${esc(src)}" alt="Flyer" loading="lazy" />`).join("")}</div>`;
+    abrir($("#m-projeto"));
+  });
   // clicar nos pósters abre a galeria
   if (imgsPosters.length) $(".print-posters").addEventListener("click", () => {
     $("#p-titulo").textContent = imp.posters.nome;
@@ -129,13 +140,14 @@
   });
   // no telemóvel, tocar vira o cartão / abre os pósters
   $$(".print-box").forEach(b => { b.tabIndex = 0; });
-  if (toque) $$(".dica").forEach(d => { d.textContent = d.textContent.replace("Passa o rato", "Toca"); });
+  if (toque) $$(".dica").forEach(d => { d.textContent = d.textContent.replace("Passa o rato para", "Toca para").replace(" · clica para ver todos", "").replace(" · clica para ver", ""); });
 
   /* ---------- contactos ---------- */
   const k = C.contactos || {};
   const wa = $("#btn-whatsapp");
   if (k.whatsapp && !/X/i.test(k.whatsapp)) wa.href = `https://wa.me/${k.whatsapp}?text=${encodeURIComponent(k.mensagemWhatsapp || "")}`;
   else wa.hidden = true;
+  if (!wa.hidden) { $("#wa-fixo").href = wa.href; $("#wa-fixo").hidden = false; }
   $("#btn-email").href = `mailto:${k.email}`; $("#email-txt").textContent = k.email;
   [["#btn-instagram", k.instagram], ["#btn-facebook", k.facebook]].forEach(([s, url]) => { if (url) $(s).href = url; else $(s).hidden = true; });
 
