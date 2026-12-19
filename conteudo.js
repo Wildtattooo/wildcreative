@@ -118,7 +118,7 @@ window.CONTEUDO = {
   /* ---------- IMPRESSÃO ----------
      Enquanto não houver imagens, aparecem exemplos com a marca WILD.
      Cartões: põe a frente e o verso (ex.: "imagens/impressao/cartao-frente.jpg").
-     Pósters: põe até 3 imagens na lista (ao alto, tipo A3/A2).              */
+     Pósters: põe até 5 imagens na lista (ao alto, tipo A3/A2). A do meio fica à frente.              */
   impressao: {
     titulo: "Impressão que se sente na mão",
     texto: "Desenho, preparo os ficheiros para a gráfica e acompanho a impressão até ao produto final.",
@@ -131,7 +131,12 @@ window.CONTEUDO = {
     posters: {
       nome: "Pósters",
       texto: "Pósters para eventos, montras e decoração, em vários tamanhos.",
-      imagens: []
+      imagens: [
+        "imagens/impressao/poster-flor-escura.jpg",
+        "imagens/impressao/poster-mercado-flores.jpg",
+        "imagens/impressao/poster-flamingo.jpg",
+        "imagens/impressao/poster-caveira-van-gogh.jpg"
+      ]
     }
   },
 

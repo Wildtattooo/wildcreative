@@ -106,7 +106,27 @@
   const comImagem = (el, src) => { if (el && src) { el.style.backgroundImage = `url("${encodeURI(src)}")`; el.classList.add("com-imagem"); } };
   comImagem($("#cartao-frente"), imp.cartoes?.frente);
   comImagem($("#cartao-verso"), imp.cartoes?.verso);
-  $$("#posters .poster").forEach((el, i) => comImagem(el, (imp.posters?.imagens || [])[i]));
+  const imgsPosters = (imp.posters?.imagens || []).filter(Boolean).slice(0, 5);
+  if (imgsPosters.length) {
+    $("#posters").innerHTML = imgsPosters.map(() => `<div class="poster"></div>`).join("");
+    $$("#posters .poster").forEach((el, i) => comImagem(el, imgsPosters[i]));
+  }
+  // espalha os pósters em leque: o do meio à frente
+  const ps = $$("#posters .poster"), meio = (ps.length - 1) / 2;
+  ps.forEach((el, i) => {
+    const d = i - meio, passo = ps.length > 3 ? 9 : 12;
+    el.style.setProperty("--r", d * passo);
+    el.style.setProperty("--x", d * (ps.length > 3 ? 18 : 22));
+    el.style.setProperty("--y", 8 - Math.abs(d) * 3);
+    el.style.zIndex = 10 - Math.round(Math.abs(d) * 2);
+  });
+  // clicar nos pósters abre a galeria
+  if (imgsPosters.length) $(".print-posters").addEventListener("click", () => {
+    $("#p-titulo").textContent = imp.posters.nome;
+    $("#p-corpo").innerHTML = `<p class="lead">${esc(imp.posters.texto)}</p>
+      <div class="gallery ao-alto">${imgsPosters.map(src => `<img src="${esc(src)}" alt="Póster" loading="lazy" />`).join("")}</div>`;
+    abrir($("#m-projeto"));
+  });
   // no telemóvel, tocar vira o cartão / abre os pósters
   $$(".print-box").forEach(b => { b.tabIndex = 0; });
   if (toque) $$(".dica").forEach(d => { d.textContent = d.textContent.replace("Passa o rato", "Toca"); });
