@@ -101,6 +101,16 @@
     abrir(mProj);
   });
 
+  /* ---------- impressão: põe as imagens se existirem ---------- */
+  const imp = C.impressao || {};
+  const comImagem = (el, src) => { if (el && src) { el.style.backgroundImage = `url("${encodeURI(src)}")`; el.classList.add("com-imagem"); } };
+  comImagem($("#cartao-frente"), imp.cartoes?.frente);
+  comImagem($("#cartao-verso"), imp.cartoes?.verso);
+  $$("#posters .poster").forEach((el, i) => comImagem(el, (imp.posters?.imagens || [])[i]));
+  // no telemóvel, tocar vira o cartão / abre os pósters
+  $$(".print-box").forEach(b => { b.tabIndex = 0; });
+  if (toque) $$(".dica").forEach(d => { d.textContent = d.textContent.replace("Passa o rato", "Toca"); });
+
   /* ---------- contactos ---------- */
   const k = C.contactos || {};
   const wa = $("#btn-whatsapp");

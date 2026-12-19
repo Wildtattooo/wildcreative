@@ -152,6 +152,44 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
 .proj-info{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem .25rem 0}
 .proj-info h3{font-size:clamp(1.3rem,2vw,1.75rem);font-weight:700;letter-spacing:-.03em}
 
+/* ---------- impressão ---------- */
+.print{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.print-box{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.print-cartoes{background:var(--preto);color:var(--bege)}
+.print-posters{background:var(--areia)}
+.palco{position:relative;height:clamp(320px,34vw,480px);display:grid;place-items:center;perspective:1400px}
+.print-txt{padding:clamp(1.5rem,3vw,2.5rem);padding-top:0}
+.print-txt h3{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.6rem}
+.print-txt p{max-width:40ch}
+.dica{display:inline-block;margin-top:1rem;opacity:.6}
+/* cartão 3D */
+.cartao{position:relative;width:min(70%,360px);aspect-ratio:85/55;transform-style:preserve-3d;transform:rotateX(18deg) rotateY(-24deg) rotateZ(-4deg);transition:transform 1.1s var(--out)}
+.print-cartoes:hover .cartao,.print-cartoes:focus-within .cartao{transform:rotateX(8deg) rotateY(160deg) rotateZ(4deg)}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:cover;background-position:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 30px 50px -20px rgba(0,0,0,.7)}
+.frente{background-color:var(--bege);color:var(--preto);display:flex;flex-direction:column;justify-content:space-between;padding:8%}
+.c-logo{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.c-logo sup{font-size:.35em}
+.verso{background-color:var(--branco);color:var(--preto);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;padding:8%}
+.verso b{font-size:1.4rem;letter-spacing:-.03em}
+.face.com-imagem > *{display:none}
+.cartao-sombra{position:absolute;bottom:14%;width:50%;height:18px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(16px);z-index:-1}
+/* pósters em leque */
+.posters{position:relative;width:min(42%,220px);aspect-ratio:1/1.414}
+.poster{position:absolute;inset:0;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 30px 50px -22px rgba(17,17,17,.6);
+  transition:transform .9s var(--out);transform-origin:50% 100%;overflow:hidden}
+.p1{background-color:var(--preto);color:var(--bege);transform:rotate(-12deg) translateX(-22%);display:grid;place-items:center}
+.p1 span{font-weight:800;font-size:clamp(3rem,6vw,4.5rem);letter-spacing:-.06em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.p2{background-color:var(--branco);transform:rotate(0deg);z-index:2;padding:12%;display:flex;flex-direction:column;justify-content:flex-end}
+.p2 i{position:absolute;top:12%;left:12%;width:60%;aspect-ratio:1;border-radius:50%;background:var(--preto)}
+.p2 b,.p3 b{font-size:clamp(1.3rem,2.4vw,1.9rem);letter-spacing:-.04em;line-height:1}
+.p3{background-color:var(--bege);transform:rotate(12deg) translateX(22%);padding:12%;display:flex;flex-direction:column;justify-content:space-between;z-index:1}
+.p2 small,.p3 small{font-size:.6rem;margin-top:.5rem}
+.poster.com-imagem > *{display:none}
+.print-posters:hover .p1,.print-posters:focus-within .p1{transform:rotate(-18deg) translateX(-52%) translateY(-4%)}
+.print-posters:hover .p2,.print-posters:focus-within .p2{transform:translateY(-8%) scale(1.04)}
+.print-posters:hover .p3,.print-posters:focus-within .p3{transform:rotate(18deg) translateX(52%) translateY(-4%)}
+
 /* ---------- contacto ---------- */
 .contact{background:var(--preto);color:var(--bege);padding-block:clamp(5rem,12vw,9rem)}
 .contact .kicker::before{background:var(--bege)}
@@ -195,7 +233,7 @@ body.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibili
   .estado{display:none}
   .tag-olive{top:52%} .tag-light{top:56%}
   .status{display:none}
-  .about-cols,.services{grid-template-columns:1fr}
+  .about-cols,.services,.print{grid-template-columns:1fr}
   .proj,.proj:nth-child(n){grid-column:1/-1}
 }
 

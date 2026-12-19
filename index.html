@@ -26,13 +26,14 @@
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
       <a href="#projetos">Projetos</a>
+      <a href="#impressao">Impressão</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a href="#contacto" class="pill pill-dark bar-cta">Falar comigo <i class="ph ph-arrow-up-right"></i></a>
     <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i class="ph ph-list"></i></button>
   </header>
   <div class="menu" id="menu" aria-hidden="true">
-    <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#contacto">Contacto</a>
+    <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#impressao">Impressão</a><a href="#contacto">Contacto</a>
   </div>
 
   <main id="conteudo">
@@ -98,6 +99,37 @@
       </div>
       <div class="filters" id="filtros" role="group" aria-label="Filtrar projetos"></div>
       <div class="projects" id="projetos-lista"></div>
+    </section>
+
+    <!-- IMPRESSÃO -->
+    <section id="impressao" class="sec wrap">
+      <div class="sec-head">
+        <p class="kicker mono">Impressão</p>
+        <h2 class="big reveal" data-c="impressao.titulo"></h2>
+        <p class="lead reveal" data-c="impressao.texto" style="margin-top:1.25rem"></p>
+      </div>
+      <div class="print">
+        <article class="print-box print-cartoes reveal">
+          <div class="palco" aria-hidden="true">
+            <div class="cartao" id="cartao">
+              <div class="face frente" id="cartao-frente"><span class="c-logo">WILD<sup>®</sup></span><span class="c-sub mono">Estúdio de design gráfico</span></div>
+              <div class="face verso" id="cartao-verso"><b>WILD</b><span class="mono">Amarante · Portugal</span><span class="mono">wildcreative.pt</span></div>
+            </div>
+            <div class="cartao-sombra"></div>
+          </div>
+          <div class="print-txt"><h3 data-c="impressao.cartoes.nome"></h3><p data-c="impressao.cartoes.texto"></p><span class="mono dica">Passa o rato para virar</span></div>
+        </article>
+        <article class="print-box print-posters reveal">
+          <div class="palco" aria-hidden="true">
+            <div class="posters" id="posters">
+              <div class="poster p1"><span>WILD</span></div>
+              <div class="poster p2"><i></i><b>Design<br />gráfico</b><small class="mono">Amarante · 2026</small></div>
+              <div class="poster p3"><b>Ideias<br />impressas.</b><small class="mono">A3 · A2 · A1</small></div>
+            </div>
+          </div>
+          <div class="print-txt"><h3 data-c="impressao.posters.nome"></h3><p data-c="impressao.posters.texto"></p><span class="mono dica">Passa o rato para abrir</span></div>
+        </article>
+      </div>
     </section>
 
     <!-- FERRAMENTAS -->
