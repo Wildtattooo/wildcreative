@@ -206,7 +206,7 @@
   tl.to(pena, { opacity: 0, duration: .2 })
     .add(msg("Ferramenta Seleção · 4 objetos"))
     .to(gS.children, { opacity: 1, duration: .2, stagger: .03 })
-    .add(msg("Preenchimento uniforme · #383B2D"), "+=.35")
+    .add(msg("Preenchimento uniforme · #111111"), "+=.35")
     .to(paths, { attr: { "fill-opacity": 1 }, duration: .6, stagger: .1, ease: "power2.out" })
     .to(paths, { attr: { "stroke-width": 0 }, duration: .4 }, "<.3")
     .to([gN, gG, gS, estado], { opacity: 0, duration: .5 }, "<")

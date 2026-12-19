@@ -45,11 +45,11 @@ window.CONTEUDO = {
   },
 
   /* ---------- SERVIÇOS ----------
-     cor: "laranja", "rosa", "oliva", "bege" ou "musgo"            */
+     cor: "preto", "branco", "bege" ou "areia" (bege mais escuro)            */
   servicos: [
-    { titulo: "Design gráfico", texto: "Logótipos, identidade visual e todos os materiais da marca.", cor: "laranja", icone: "ph-pen-nib" },
-    { titulo: "Redes sociais",  texto: "Planeamento, criação de conteúdo e publicação, com uma imagem coerente.", cor: "rosa", icone: "ph-instagram-logo" },
-    { titulo: "Websites e lojas online", texto: "Sites e lojas rápidos, bonitos e fáceis de usar no telemóvel.", cor: "oliva", icone: "ph-browser" },
+    { titulo: "Design gráfico", texto: "Logótipos, identidade visual e todos os materiais da marca.", cor: "preto", icone: "ph-pen-nib" },
+    { titulo: "Redes sociais",  texto: "Planeamento, criação de conteúdo e publicação, com uma imagem coerente.", cor: "branco", icone: "ph-instagram-logo" },
+    { titulo: "Websites e lojas online", texto: "Sites e lojas rápidos, bonitos e fáceis de usar no telemóvel.", cor: "areia", icone: "ph-browser" },
     { titulo: "Impressão", texto: "Da preparação dos ficheiros ao material impresso na tua mão.", cor: "bege", icone: "ph-printer" }
   ],
 
@@ -58,7 +58,7 @@ window.CONTEUDO = {
      capa:     imagem principal do cartão
      imagens:  mais imagens que aparecem ao abrir o projeto
      link:     endereço do site/loja (deixa "" se não houver)
-     cor:      cor do cartão enquanto não há imagem                     */
+     cor:      cor do cartão enquanto não há imagem (preto, branco, bege ou areia)                     */
   projetos: [
     {
       titulo: "CF Flores & Personalizados",
@@ -68,7 +68,7 @@ window.CONTEUDO = {
       capa: "",
       imagens: [],
       link: "",
-      cor: "rosa",
+      cor: "branco",
       mostrar: true
     },
     {
@@ -79,7 +79,7 @@ window.CONTEUDO = {
       capa: "",
       imagens: [],
       link: "",
-      cor: "laranja",
+      cor: "preto",
       mostrar: true
     },
     {
@@ -90,7 +90,7 @@ window.CONTEUDO = {
       capa: "",
       imagens: [],
       link: "",
-      cor: "oliva",
+      cor: "areia",
       mostrar: true
     },
     {
@@ -101,7 +101,7 @@ window.CONTEUDO = {
       capa: "",
       imagens: [],
       link: "",
-      cor: "musgo",
+      cor: "bege",
       mostrar: true
     }
   ],

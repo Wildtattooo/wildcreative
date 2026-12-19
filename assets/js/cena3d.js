@@ -2,11 +2,11 @@
    WILD · cena 3D do topo (Three.js)
    Uma forma orgânica colorida que ondula e segue o rato,
    rodeada de pequenas formas a flutuar.
-   Cores: muda os valores em CORES se quiseres outras.
+   Cores: preto, branco e bege — muda os valores em CORES se quiseres outras.
    ===================================================================== */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
-const CORES = { laranja: "#FF5B2E", rosa: "#F4A6C8", oliva: "#606B45", musgo: "#383B2D", bege: "#F3EEE0" };
+const CORES = { preto: "#111111", branco: "#FFFFFF", bege: "#E8DFC9", areia: "#CBBE9F" };
 
 const canvas = document.getElementById("cena");
 const hero = document.querySelector(".hero");
@@ -48,8 +48,8 @@ float snoise(vec3 v){
 
 const uniforms = {
   uTime: { value: 0 }, uAmp: { value: .3 }, uMouse: { value: new THREE.Vector2() },
-  cA: { value: new THREE.Color(CORES.laranja) }, cB: { value: new THREE.Color(CORES.rosa) },
-  cC: { value: new THREE.Color(CORES.oliva) }, cD: { value: new THREE.Color(CORES.bege) }
+  cA: { value: new THREE.Color(CORES.branco) }, cB: { value: new THREE.Color(CORES.bege) },
+  cC: { value: new THREE.Color(CORES.preto) }, cD: { value: new THREE.Color(CORES.branco) }
 };
 
 const blobMat = new THREE.ShaderMaterial({
@@ -92,19 +92,19 @@ const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, pequeno ? 48 : 9
 scene.add(blob);
 
 /* ---------- formas pequenas ---------- */
-scene.add(new THREE.HemisphereLight("#ffffff", CORES.oliva, 1.6));
+scene.add(new THREE.HemisphereLight("#ffffff", CORES.areia, 1.4));
 const sol = new THREE.DirectionalLight("#ffffff", 2.2); sol.position.set(-3, 4, 5); scene.add(sol);
 
 const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .35, metalness: .05 });
 const formas = [
-  { m: new THREE.Mesh(new THREE.TorusGeometry(.45, .17, 32, 80), mat(CORES.musgo)), p: [-2.7, 1.3, .3] },
-  { m: new THREE.Mesh(new THREE.SphereGeometry(.32, 48, 48), mat(CORES.laranja)), p: [2.5, -1.2, .8] },
-  { m: new THREE.Mesh(new THREE.TorusKnotGeometry(.28, .1, 120, 16), mat(CORES.rosa)), p: [2.3, 1.5, -.4] },
-  { m: new THREE.Mesh(new THREE.CapsuleGeometry(.16, .5, 12, 24), mat(CORES.oliva)), p: [-2.2, -1.5, .6] }
+  { m: new THREE.Mesh(new THREE.TorusGeometry(.45, .17, 32, 80), mat(CORES.preto)), p: [-2.7, 1.3, .3] },
+  { m: new THREE.Mesh(new THREE.SphereGeometry(.32, 48, 48), mat(CORES.branco)), p: [2.5, -1.2, .8] },
+  { m: new THREE.Mesh(new THREE.TorusKnotGeometry(.28, .1, 120, 16), mat(CORES.areia)), p: [2.3, 1.5, -.4] },
+  { m: new THREE.Mesh(new THREE.CapsuleGeometry(.16, .5, 12, 24), mat(CORES.preto)), p: [-2.2, -1.5, .6] }
 ];
 formas.forEach((f, i) => { f.m.position.set(...f.p); f.base = f.p; f.fase = i * 1.7; scene.add(f.m); });
 
-const anel = new THREE.Mesh(new THREE.TorusGeometry(2.15, .015, 8, 200), new THREE.MeshBasicMaterial({ color: CORES.musgo, transparent: true, opacity: .35 }));
+const anel = new THREE.Mesh(new THREE.TorusGeometry(2.15, .015, 8, 200), new THREE.MeshBasicMaterial({ color: CORES.preto, transparent: true, opacity: .35 }));
 anel.rotation.x = 1.2; scene.add(anel);
 
 /* ---------- tamanho ---------- */
